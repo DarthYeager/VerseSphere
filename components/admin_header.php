@@ -26,8 +26,8 @@ if(isset($message)){
       <a href="dashboard.php"><i class="fas fa-home"></i> <span>Home</span></a>
       <a href="add_posts.php"><i class="fas fa-pen"></i> <span>Add Posts</span></a>
       <a href="view_posts.php"><i class="fas fa-eye"></i> <span>View Posts</span></a>
-      <a href="#"><i class="fas fa-briefcase"></i> <span>Post Jobs</span></a>
-      <a href="#"><i class="fas fa-file-alt"></i> <span>Applications</span></a>
+      <a href="post_jobs.php"><i class="fas fa-briefcase"></i> <span>Post Jobs</span></a>
+      <a href="applications.php"><i class="fas fa-file-alt"></i> <span>Applications</span></a>
       <a href="admin_chat"><i class="fas fa-comment"></i> <span>ChatHub</span></a>
       <a href="admin_accounts.php"><i class="fas fa-user"></i> <span>Accounts</span></a>
       <a href="admin_contacts.php"><i class="fas fa-briefcase"></i> <span>Messages</span></a>
