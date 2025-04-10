@@ -98,7 +98,7 @@
          if ($select_playlists->rowCount() > 0) {
             while ($fetch_playlist = $select_playlists->fetch(PDO::FETCH_ASSOC)) {
                $playlist_id = $fetch_playlist['playlist_id'];
-               $select_employee = $conn->prepare("SELECT * FROM `employee` WHERE employee_id = ?");
+               $select_employee = $conn->prepare("SELECT * FROM `employees` WHERE employee_id = ?");
                $select_employee->execute([$fetch_playlist['employee_id']]);
                $fetch_employee = $select_employee->fetch(PDO::FETCH_ASSOC);
          ?>
