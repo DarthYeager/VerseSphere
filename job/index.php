@@ -10,15 +10,22 @@
             $stmt->execute();
             $employee = $stmt->fetch(PDO::FETCH_ASSOC);
             $name = $employee ? $employee['name'] : '';
-        } catch (PDOException $e) {
+            $email = $employee ? $employee['email'] : '';
+            $image = $employee ? $employee['image'] : '';
+        }
+        catch (PDOException $e) {
             echo "Error: " . $e->getMessage();
         }
     }
     else {
-        $employee_id = '';
-        $name = '';
+        header('Location: login.php');
+        exit();
     }
-
+    $update_counter = $conn->prepare("UPDATE jobs SET day_counter = DATEDIFF(CURDATE(), date)");
+    $update_counter->execute();
+    function formatSalary($salary) {
+        return ($salary >= 1000) ? round($salary / 1000) . 'k' : $salary;
+    }
     $message = [];
     $search_results = [];
     if (isset($_POST['search'])) {
@@ -65,7 +72,7 @@
     <?php include 'job_header.php'; ?>
     <div class="home-container">
         <section class="home">
-            <form action="" method="post">
+            <form action="" method="post" id="jobFilterForm">
                 <h3>Find Your Next Job</h3>
                 <p>Job Title<span>*</span></p>
                 <input type="text" name="title" placeholder="keyword, category or platform" maxlength="20" class="input">
@@ -128,18 +135,19 @@
                             <h3 class="job-title"><?php echo htmlspecialchars($fetch_jobs['profession']); ?></h3>
                             <p class="location"><i class="fas fa-map-marker-alt"></i> <?php echo htmlspecialchars($fetch_jobs['place']); ?></p>
                             <div class="tags">
-                                <p><i class="fas fa-indian-rupee-sign"></i> <?php echo htmlspecialchars($fetch_jobs['salary']); ?></p>
+                            <p><i class="fas fa-indian-rupee-sign"></i><span><?php echo htmlspecialchars(formatSalary($fetch_jobs['min_salary'])) . "-" . htmlspecialchars(formatSalary($fetch_jobs['max_salary'])); ?></span></p>
                                 <p><i class="fas fa-briefcase"></i> <?php echo htmlspecialchars($fetch_jobs['type']); ?></p>
                                 <p><i class="fas fa-clock"></i> <?php echo htmlspecialchars($fetch_jobs['shift']); ?></p>
                             </div>
                             <div class="flex-btn">
-                                <a href="view_jobs.php" class="btn">View Details</a>
+                                <a href="view_jobs.php?job_id=<?php echo $fetch_jobs['job_id']; ?>" class="btn">View Details</a>
                                 <button type="submit" class="fas fa-heart" name="save"></button>
                             </div>
                         </div>
             <?php
                     }
-                } else {
+                }
+                else {
                     echo '<p class="empty">No Jobs Added Yet!</p>';
                 }
             } catch (PDOException $e) {
@@ -152,6 +160,7 @@
         </div>
     </section>
     <?php include 'job_footer.php'; ?>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

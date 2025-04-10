@@ -1,22 +1,23 @@
 <?php
    include '../../components/connect.php';
-   if (isset($_COOKIE['admin_id'])) {
-      $admin_id = $_COOKIE['admin_id'];
-   } else {
-      $admin_id = '';
-      header('location:login.php');
+   if (isset($_COOKIE['employee_id'])) {
+      $employee_id = $_COOKIE['employee_id'];
    }
-   $select_playlists = $conn->prepare("SELECT * FROM `playlists` WHERE admin_id = ?");
-   $select_playlists->execute([$admin_id]);
+   else {
+      $employee_id = '';
+      header('location:../../job/login.php');
+   }
+   $select_playlists = $conn->prepare("SELECT * FROM `playlists` WHERE employee_id = ?");
+   $select_playlists->execute([$employee_id]);
    $total_playlists = $select_playlists->rowCount();
-   $select_contents = $conn->prepare("SELECT * FROM `contents` WHERE admin_id = ?");
-   $select_contents->execute([$admin_id]);
+   $select_contents = $conn->prepare("SELECT * FROM `contents` WHERE employee_id = ?");
+   $select_contents->execute([$employee_id]);
    $total_contents = $select_contents->rowCount();
-   $select_likes = $conn->prepare("SELECT * FROM `likes` WHERE admin_id = ?");
-   $select_likes->execute([$admin_id]);
+   $select_likes = $conn->prepare("SELECT * FROM `likes` WHERE employee_id = ?");
+   $select_likes->execute([$employee_id]);
    $total_likes = $select_likes->rowCount();
-   $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE admin_id = ?");
-   $select_comments->execute([$admin_id]);
+   $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE employee_id = ?");
+   $select_comments->execute([$employee_id]);
    $total_comments = $select_comments->rowCount();
 ?>
 
@@ -28,15 +29,15 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Profile</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-   <link rel="stylesheet" href="../css/admin_style.css">
+   <link rel="stylesheet" href="admin_style.css">
 </head>
 <body>
-   <?php include '../components/admin_header.php'; ?>
+   <?php include 'admin_header.php'; ?>
    <section class="admin-profile" style="min-height: calc(100vh - 19rem);">
       <h1 class="heading">Profile Details</h1>
       <div class="details">
          <div class="admin">
-            <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" alt="">
+            <img src="../../uploaded_files/employee_images/<?= $fetch_profile['image']; ?>" alt="">
             <h3><?= $fetch_profile['name']; ?></h3>
             <span><?= $fetch_profile['about']; ?></span>
             <a href="update.php" class="inline-btn">Update Profile</a>
@@ -65,7 +66,7 @@
          </div>
       </div>
    </section>
-   <?php include '../components/footer.php'; ?>
-   <script src="../js/admin_script.js"></script>
+   <?php include '../../components/footer.php'; ?>
+   <script src="admin_script.js"></script>
 </body>
 </html>

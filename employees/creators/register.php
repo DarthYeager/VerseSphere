@@ -1,9 +1,6 @@
 <?php
-
 include '../../components/connect.php';
-
 if(isset($_POST['submit'])){
-
    $id = unique_id();
    $name = $_POST['name'];
    $name = filter_var($name, FILTER_SANITIZE_STRING);
@@ -56,7 +53,7 @@ if(isset($_POST['submit'])){
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
    <!-- custom css file link  -->
-   <link rel="stylesheet" href="../css/admin_style.css">
+   <link rel="stylesheet" href="admin_style.css">
 
 </head>
 <body style="padding-left: 0;">

@@ -1,10 +1,10 @@
 <?php
    include '../../components/connect.php';
-   if (isset($_COOKIE['admin_id'])) {
-      $admin_id = $_COOKIE['admin_id'];
+   if (isset($_COOKIE['employee_id'])) {
+      $employee_id = $_COOKIE['employee_id'];
    }
    else {
-      $admin_id = '';
+      $employee_id = '';
       header('location:login.php');
    }
    if (isset($_POST['delete_comment'])) {
@@ -31,23 +31,23 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Dashboard</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-   <link rel="stylesheet" href="../css/admin_style.css">
+   <link rel="stylesheet" href="admin_style.css">
 </head>
 <body>
-   <?php include '../components/admin_header.php'; ?>
+   <?php include 'admin_header.php'; ?>
    <section class="comments">
       <h1 class="heading">User Comments</h1>
       <div class="show-comments">
          <?php
-         $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE admin_id = ?");
-         $select_comments->execute([$admin_id]);
+         $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE employee_id = ?");
+         $select_comments->execute([$employee_id]);
          if ($select_comments->rowCount() > 0) {
             while ($fetch_comment = $select_comments->fetch(PDO::FETCH_ASSOC)) {
                $select_content = $conn->prepare("SELECT * FROM `contents` WHERE content_id = ?");
                $select_content->execute([$fetch_comment['content_id']]);
                $fetch_content = $select_content->fetch(PDO::FETCH_ASSOC);
          ?>
-               <div class="box" style="<?php if ($fetch_comment['admin_id'] == $admin_id) {
+               <div class="box" style="<?php if ($fetch_comment['employee_id'] == $employee_id) {
                                           echo 'order:-1;';
                                        } ?>">
                   <div class="content"><span><?= $fetch_comment['date']; ?></span>
@@ -56,18 +56,19 @@
                   <p class="text"><?= $fetch_comment['comment']; ?></p>
                   <form action="" method="post">
                      <input type="hidden" name="comment_id" value="<?= $fetch_comment['comment_id']; ?>">
-                     <button type="submit" name="delete_comment" class="inline-delete-btn" onclick="return confirm('delete this comment?');">Delete Comment</button>
+                     <button type="submit" name="delete_comment" class="inline-delete-btn" onclick="return confirm('Delete This Comment?');">Delete Comment</button>
                   </form>
                </div>
          <?php
             }
-         } else {
+         }
+         else {
             echo '<p class="empty">No Comments Added Yet!</p>';
          }
          ?>
       </div>
    </section>
-   <?php include '../components/footer.php'; ?>
-   <script src="../js/admin_script.js"></script>
+   <?php include '../../components/footer.php'; ?>
+   <script src="admin_script.js"></script>
 </body>
 </html>

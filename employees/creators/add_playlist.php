@@ -1,33 +1,32 @@
 <?php
-include '../../components/connect.php';
-if (isset($_COOKIE['admin_id'])) {
-   $admin_id = $_COOKIE['admin_id'];
-} else {
-   $admin_id = '';
-   header('location:login.php');
-}
-if (isset($_POST['submit'])) {
-   $playlist_id = unique_id();
-   $title = $_POST['title'];
-   $title = filter_var($title, FILTER_SANITIZE_STRING);
-   $description = $_POST['description'];
-   $description = filter_var($description, FILTER_SANITIZE_STRING);
-   $status = $_POST['status'];
-   $status = filter_var($status, FILTER_SANITIZE_STRING);
-
-   $image = $_FILES['image']['name'];
-   $image = filter_var($image, FILTER_SANITIZE_STRING);
-   $ext = pathinfo($image, PATHINFO_EXTENSION);
-   $rename = unique_id() . '.' . $ext;
-   $image_size = $_FILES['image']['size'];
-   $image_tmp_name = $_FILES['image']['tmp_name'];
-   $image_folder = '../uploaded_files/' . $rename;
-
-   $add_playlist = $conn->prepare("INSERT INTO `playlists`(playlist_id, admin_id, title, description, thumb, status) VALUES(?,?,?,?,?,?)");
-   $add_playlist->execute([$playlist_id, $admin_id, $title, $description, $rename, $status]);
-   move_uploaded_file($image_tmp_name, $image_folder);
-   $message[] = 'New Playlist Created!';
-}
+   include '../../components/connect.php';
+   if (isset($_COOKIE['employee_id'])) {
+      $employee_id = $_COOKIE['employee_id'];
+   }
+   else {
+      $employee_id = '';
+      header('location:../../job/login.php');
+   }
+   if (isset($_POST['submit'])) {
+      $playlist_id = unique_id();
+      $title = $_POST['title'];
+      $title = filter_var($title, FILTER_SANITIZE_STRING);
+      $description = $_POST['description'];
+      $description = filter_var($description, FILTER_SANITIZE_STRING);
+      $status = $_POST['status'];
+      $status = filter_var($status, FILTER_SANITIZE_STRING);
+      $image = $_FILES['image']['name'];
+      $image = filter_var($image, FILTER_SANITIZE_STRING);
+      $ext = pathinfo($image, PATHINFO_EXTENSION);
+      $rename = unique_id() . '.' . $ext;
+      $image_size = $_FILES['image']['size'];
+      $image_tmp_name = $_FILES['image']['tmp_name'];
+      $image_folder = '../../stream/uploaded_files/' . $rename;
+      $add_playlist = $conn->prepare("INSERT INTO `playlists`(playlist_id, employee_id, title, description, thumb, status) VALUES(?,?,?,?,?,?)");
+      $add_playlist->execute([$playlist_id, $employee_id, $title, $description, $rename, $status]);
+      move_uploaded_file($image_tmp_name, $image_folder);
+      $message[] = 'New Playlist Created!';
+   }
 ?>
 
 <!DOCTYPE html>
@@ -38,16 +37,16 @@ if (isset($_POST['submit'])) {
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Add Playlist</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-   <link rel="stylesheet" href="../css/admin_style.css">
+   <link rel="stylesheet" href="admin_style.css">
 </head>
 <body>
-   <?php include '../components/admin_header.php'; ?>
+   <?php include 'admin_header.php'; ?>
    <section class="playlist-form">
       <h1 class="heading">Create Playlist</h1>
       <form action="" method="post" enctype="multipart/form-data">
          <p>Playlist Status <span>*</span></p>
          <select name="status" class="box" required>
-            <option value="" selected disabled>-- Select Status</option>
+            <option value="" selected disabled>-- Select Status --</option>
             <option value="active">Active</option>
             <option value="deactive">Deactive</option>
          </select>
@@ -60,7 +59,7 @@ if (isset($_POST['submit'])) {
          <input type="submit" value="Create Playlist" name="submit" class="btn">
       </form>
    </section>
-   <?php include '../components/footer.php'; ?>
-   <script src="../js/admin_script.js"></script>
+   <?php include '../../components/footer.php'; ?>
+   <script src="admin_script.js"></script>
 </body>
 </html>

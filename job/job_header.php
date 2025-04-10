@@ -23,16 +23,15 @@ if (isset($message)) {
             <a href="login.php">Account</a>
         </nav>
         <?php if (!empty($employee_id)): ?>
-            <a href="identity.php" class="btn" style="margin-top: 0;">Profile</a>
-        <?php else: ?>
-            <a href="identity.php" class="btn" style="margin-top: 0;">Your Application</a>
+            <div id="user-btn" class="fas fa-circle-user"></div>
         <?php endif; ?>
     </section>
     <div class="employee-box">
         <?php if (!empty($employee_id)): ?>
-            <p>Username: <span><?php echo htmlspecialchars($name); ?></span></p>
+            <img src="../uploaded_files/employee_images/<?php echo htmlspecialchars($image); ?>" alt="">
+            <p>Name: <span><?php echo htmlspecialchars($name); ?></span></p>
             <p>Email: <span><?php echo htmlspecialchars($email); ?></span></p>
-            <a href="logout.php" class="btn">Your Application</a>
+            <a href="update.php" class="btn" style="margin-bottom: 8px; display: inline-block;">Update Profile</a>
             <a href="logout.php" class="delete-btn">Log Out</a>
         <?php else: ?>
             <p>Username: <span>Guest</span></p>

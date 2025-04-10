@@ -1,29 +1,29 @@
 <?php
-session_start();
-include '../components/connect.php';
-if (isset($_SESSION['employee_id'])) {
-    $employee_id = $_SESSION['employee_id'];
-    try {
-        $query = "SELECT * FROM `employees` WHERE employee_id = :employee_id";
-        $stmt = $conn->prepare($query);
-        $stmt->bindParam(':employee_id', $employee_id, PDO::PARAM_INT);
-        $stmt->execute();
-        $employee = $stmt->fetch(PDO::FETCH_ASSOC);
-        if ($employee) {
-            $name = $employee['name'];
+    session_start();
+    include '../components/connect.php';
+    if (isset($_SESSION['employee_id'])) {
+        $employee_id = $_SESSION['employee_id'];
+        try {
+            $query = "SELECT * FROM `employees` WHERE employee_id = :employee_id";
+            $stmt = $conn->prepare($query);
+            $stmt->bindParam(':employee_id', $employee_id, PDO::PARAM_INT);
+            $stmt->execute();
+            $employee = $stmt->fetch(PDO::FETCH_ASSOC);
+            $name = $employee ? $employee['name'] : '';
         }
-        else {
-            $name = '';
+        catch (PDOException $e) {
+            echo "Error: " . $e->getMessage();
         }
     }
-    catch (PDOException $e) {
-        echo "Error: " . $e->getMessage();
+    else {
+        header('Location: login.php');
+        exit();
     }
-}
-else {
-    $employee_id = '';
-    $name = '';
-}
+    $update_counter = $conn->prepare("UPDATE jobs SET day_counter = DATEDIFF(CURDATE(), date)");
+    $update_counter->execute();
+    function formatSalary($salary) {
+        return ($salary >= 1000) ? round($salary / 1000) . 'k' : $salary;
+    }    
 ?>
 
 <!DOCTYPE html>
@@ -116,23 +116,26 @@ else {
                 $select_jobs = $conn->query("SELECT * FROM `jobs`");
                 if ($select_jobs->rowCount() > 0) {
                     while ($fetch_jobs = $select_jobs->fetch(PDO::FETCH_ASSOC)) {
+                        $min_salary = $fetch_jobs['min_salary'];
+                        $max_salary = $fetch_jobs['max_salary'];
+                        $salary_range = formatSalary($min_salary) . "-" . formatSalary($max_salary);
             ?>
                         <div class="box">
                             <div class="company">
                                 <div>
                                     <h3><?php echo htmlspecialchars($fetch_jobs['platform']); ?></h3>
-                                    <p><?php echo htmlspecialchars($fetch_jobs['day_counter']); ?>Days Ago</p>
+                                    <p><?php echo htmlspecialchars($fetch_jobs['day_counter']); ?> Days Ago</p>
                                 </div>
                             </div>
                             <h3 class="job-title"><?php echo htmlspecialchars($fetch_jobs['profession']); ?></h3>
                             <p class="location"><i class="fas fa-map-marker-alt"></i> <span></span><?php echo htmlspecialchars($fetch_jobs['place']); ?></p>
                             <div class="tags">
-                                <p><i class="fas fa-indian-rupee-sign"></i> <span><?php echo htmlspecialchars($fetch_jobs['salary']); ?></span></p>
+                                <p><i class="fas fa-indian-rupee-sign"></i><span><?php echo htmlspecialchars(formatSalary($fetch_jobs['min_salary'])) . "-" . htmlspecialchars(formatSalary($fetch_jobs['max_salary'])); ?></span></p>
                                 <p><i class="fas fa-briefcase"></i> <span><?php echo htmlspecialchars($fetch_jobs['type']); ?></span></p>
                                 <p><i class="fas fa-clock"></i> <span><?php echo htmlspecialchars($fetch_jobs['shift']); ?></span></p>
                             </div>
                             <div class="flex-btn">
-                                <a href="view_jobs.php" class="btn">View Details</a>
+                                <a href="view_jobs.php?job_id=<?php echo $fetch_jobs['job_id']; ?>" class="btn">View Details</a>
                                 <button type="submit" class="fas fa-heart" name="save"></button>
                             </div>
                         </div>
@@ -148,6 +151,7 @@ else {
         </div>
     </section>
     <?php include 'job_footer.php'; ?>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

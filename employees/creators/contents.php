@@ -1,11 +1,11 @@
 <?php
    include '../../components/connect.php';
-   if (isset($_COOKIE['admin_id'])) {
-      $admin_id = $_COOKIE['admin_id'];
+   if (isset($_COOKIE['employee_id'])) {
+      $employee_id = $_COOKIE['employee_id'];
    }
    else {
-      $admin_id = '';
-      header('location:login.php');
+      $employee_id = '';
+      header('location:../../job/login.php');
    }
    if (isset($_POST['delete_video'])) {
       $delete_id = $_POST['video_id'];
@@ -16,11 +16,11 @@
          $delete_video_thumb = $conn->prepare("SELECT * FROM `contents` WHERE content_id = ? LIMIT 1");
          $delete_video_thumb->execute([$delete_id]);
          $fetch_thumb = $delete_video_thumb->fetch(PDO::FETCH_ASSOC);
-         unlink('../uploaded_files/' . $fetch_thumb['thumb']);
+         unlink('../../stream/uploaded_files/' . $fetch_thumb['thumb']);
          $delete_video = $conn->prepare("SELECT * FROM `contents` WHERE content_id = ? LIMIT 1");
          $delete_video->execute([$delete_id]);
          $fetch_video = $delete_video->fetch(PDO::FETCH_ASSOC);
-         unlink('../uploaded_files/' . $fetch_video['video']);
+         unlink('../../stream/uploaded_files/' . $fetch_video['video']);
          $delete_likes = $conn->prepare("DELETE FROM `likes` WHERE like_id = ?");
          $delete_likes->execute([$delete_id]);
          $delete_comments = $conn->prepare("DELETE FROM `comments` WHERE comment_id = ?");
@@ -43,10 +43,10 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Dashboard</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-   <link rel="stylesheet" href="../css/admin_style.css">
+   <link rel="stylesheet" href="admin_style.css">
 </head>
 <body>
-   <?php include '../components/admin_header.php'; ?>
+   <?php include 'admin_header.php'; ?>
    <section class="contents">
       <h1 class="heading">Your Contents</h1>
       <div class="box-container">
@@ -55,8 +55,8 @@
             <a href="add_content.php" class="btn">Add content</a>
          </div>
          <?php
-         $select_videos = $conn->prepare("SELECT * FROM `contents` WHERE admin_id = ? ORDER BY date DESC");
-         $select_videos->execute([$admin_id]);
+         $select_videos = $conn->prepare("SELECT * FROM `contents` WHERE employee_id = ? ORDER BY date DESC");
+         $select_videos->execute([$employee_id]);
          if ($select_videos->rowCount() > 0) {
             while ($fecth_videos = $select_videos->fetch(PDO::FETCH_ASSOC)) {
                $video_id = $fecth_videos['video_id'];
@@ -74,12 +74,12 @@
                                                                                                                                                                                     } ?>"><?= $fecth_videos['status']; ?></span></div>
                      <div><i class="fas fa-calendar"></i><span><?= $fecth_videos['date']; ?></span></div>
                   </div>
-                  <img src="../uploaded_files/<?= $fecth_videos['thumb']; ?>" class="thumb" alt="">
+                  <img src="../../stream/uploaded_files/<?= $fecth_videos['thumb']; ?>" class="thumb" alt="">
                   <h3 class="title"><?= $fecth_videos['title']; ?></h3>
                   <form action="" method="post" class="flex-btn">
                      <input type="hidden" name="video_id" value="<?= $video_id; ?>">
                      <a href="update_content.php?get_id=<?= $video_id; ?>" class="option-btn">Update</a>
-                     <input type="submit" value="Delete" class="delete-btn" onclick="return confirm('delete this video?');" name="delete_video">
+                     <input type="submit" value="Delete" class="delete-btn" onclick="return confirm('Delete This Video?');" name="delete_video">
                   </form>
                   <a href="view_content.php?get_id=<?= $video_id; ?>" class="btn">View Content</a>
                </div>
@@ -91,7 +91,7 @@
          ?>
       </div>
    </section>
-   <?php include '../components/footer.php'; ?>
-   <script src="../js/admin_script.js"></script>
+   <?php include '../../components/footer.php'; ?>
+   <script src="admin_script.js"></script>
 </body>
 </html>

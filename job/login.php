@@ -11,10 +11,12 @@
             $employee = $stmt->fetch(PDO::FETCH_ASSOC);
             if ($employee) {
                 $name = $employee['name'];
-            } else {
+            }
+            else {
                 $name = '';
             }
-        } catch (PDOException $e) {
+        }
+        catch (PDOException $e) {
             echo "Error: " . $e->getMessage();
         }
     }
@@ -24,20 +26,46 @@
     }
     if (isset($_POST['submit'])) {
         $email = $_POST['email'];
-        $email = filter_var($email, FILTER_SANITIZE_STRING);
+        $email = filter_var($email, FILTER_SANITIZE_EMAIL);
         $pass = sha1($_POST['pass']);
         $pass = filter_var($pass, FILTER_SANITIZE_STRING);
         $select_employee = $conn->prepare("SELECT * FROM `employees` WHERE email = ? AND password = ?");
         $select_employee->execute([$email, $pass]);
         $row = $select_employee->fetch(PDO::FETCH_ASSOC);
-        if ($select_employee->rowCount() > 0) {
+        if ($row) {
             $_SESSION['employee_id'] = $row['employee_id'];
-            header('location:index.php');
+            setcookie('employee_id', $row['employee_id'], time() + (86400 * 30), "/");
+            $profession = trim($row['profession'] ?? '');
+            if (empty($profession)) {
+                header('Location: index.php');
+                exit();
+            }
+            switch ($profession) {
+                case 'Video Creators':
+                    header('Location: ../employees/creators/dashboard.php');
+                    break;
+                case 'Delivery Personnel':
+                    header('Location: ../employees/delivery_personnels/dashboard.php');
+                    break;
+                case 'Support Team':
+                    header('Location: ../employees/support_team/contacts.php');
+                    break;
+                case 'Partner Managers':
+                    header('Location: ../employees/partner_managers/dashboard.php');
+                    break;
+                case 'Moderators':
+                    header('Location: ../employees/moderators/dashboard.php');
+                    break;
+                default:
+                    header('Location: index.php');
+                    break;
+            }
+            exit();
         }
         else {
             $message[] = 'Incorrect username or password!';
         }
-    }
+    }    
 ?>
 
 <!DOCTYPE html>
