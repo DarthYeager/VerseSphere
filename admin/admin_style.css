@@ -371,6 +371,39 @@ section{
    margin:1rem 0;
 }
 
+.applications .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, 30rem);
+   justify-content: center;
+   gap: 1.5rem;
+   max-width: 1200px;
+   margin: 0 auto;
+   align-items: flex-start;
+}
+
+.applications .box-container .box{
+   background-color: var(--white);
+   padding: 2rem;
+   border: var(--border);
+   box-shadow: var(--box-shadow);
+   border-radius: .5rem;
+}
+
+.applications .box-container .box p{
+   padding-bottom: 1.5rem;
+   font-size: 2rem;
+   color: var(--light-color);
+   line-height: 1.5;
+}
+
+.applications .box-container .box p span{
+   color: var(--purple);
+}
+
+.applications .box-container .box .delete-btn{
+   margin-top: 0;
+}
+
 .show-posts .box-container{
    display: grid;
    grid-template-columns: repeat(auto-fit, 33rem);
@@ -652,11 +685,11 @@ section{
    line-height: 1.5;
 }
 
-.message .box-container .box p span{
+.messages .box-container .box p span{
    color: var(--purple);
 }
 
-.message .box-container .box .delete-btn{
+.messages .box-container .box .delete-btn{
    margin-top: 0;
 }
 

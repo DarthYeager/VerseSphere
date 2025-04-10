@@ -1,10 +1,14 @@
 <?php
-include '../components/connect.php';
-session_start();
-$admin_id = $_SESSION['admin_id'];
-if (!isset($admin_id)) {
-   header('location:admin_login.php');
-}
+   include '../components/connect.php';
+   session_start();
+   $admin_id = $_SESSION['admin_id'];
+   if (!isset($admin_id)) {
+      header('location:admin_login.php');
+   }
+   $update_counter = $conn->prepare("UPDATE jobs SET day_counter = DATEDIFF(CURDATE(), date)");
+   $update_counter->execute();
+?>
+
 ?>
 
 <!DOCTYPE html>
@@ -76,6 +80,16 @@ if (!isset($admin_id)) {
             <h3><?= $numbers_of_admins; ?></h3>
             <p>Admins Account</p>
             <a href="admin_accounts.php" class="btn">See Admins</a>
+         </div>
+         <div class="box">
+            <?php
+            $select_employees = $conn->prepare("SELECT * FROM `employees`");
+            $select_employees->execute();
+            $numbers_of_employees = $select_employees->rowCount();
+            ?>
+            <h3><?= $numbers_of_employees; ?></h3>
+            <p>Employees Account</p>
+            <a href="employee_accounts.php" class="btn">See Employees</a>
          </div>
          <div class="box">
             <?php

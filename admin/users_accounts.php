@@ -41,6 +41,7 @@ if(!isset($admin_id)){
       <p> Username : <span><?= $fetch_accounts['name']; ?></span> </p>
       <p> Total Comments : <span><?= $total_user_comments; ?></span> </p>
       <p> Total Likes : <span><?= $total_user_likes; ?></span> </p>
+      <a href="users_accounts.php?delete=<?= $user_id; ?>" onclick="return confirm('Delete this user?');" class="delete-btn">Delete User</a>
    </div>
    <?php
       }
