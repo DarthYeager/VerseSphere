@@ -1,16 +1,15 @@
 <?php
-   include '../components/connect.php';
-   session_start();
-   if (isset($_SESSION['user_id'])) {
-      $user_id = $_SESSION['user_id'];
-   }
-   else {
-      header('location: ../login.php');
-      exit();
-   };
-   @include 'components/like_post.php';
+include '../components/connect.php';
+session_start();
+if (isset($_SESSION['user_id'])) {
+   $user_id = $_SESSION['user_id'];
+}
+else {
+   header('location: ../login.php');
+   exit();
+};
+@include 'components/like_post.php';
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,27 +52,21 @@
             ?>
                <p class="name">Login or Register!?</p>
                <div class="flex-btn">
-                  <a href="login.php" class="option-btn">Login</a>
-                  <a href="register.php" class="option-btn">Register</a>
+                  <a href="../login.php" class="option-btn">Login</a>
+                  <a href="../register.php" class="option-btn">Register</a>
                </div>
             <?php
             }
             ?>
          </div>
-
          <div class="box">
             <p>Categories</p>
             <div class="flex-box">
-               <a href="category.php?category=nature" class="links">Nature</a>
-               <a href="category.php?category=education" class="links">Education</a>
-               <a href="category.php?category=business" class="links">Business</a>
-               <a href="category.php?category=travel" class="links">Travel</a>
-               <a href="category.php?category=news" class="links">News</a>
-               <a href="category.php?category=gaming" class="links">Gaming</a>
-               <a href="category.php?category=sports" class="links">Sports</a>
-               <a href="category.php?category=design" class="links">Design</a>
-               <a href="category.php?category=fashion" class="links">Fashion</a>
-               <a href="category.php?category=personal" class="links">Personal</a>
+               <a href="category.php?category=technology and gadgets" class="links">Technology & Gadgets</a>
+               <a href="category.php?category=personal development" class="links">Personal Development</a>
+               <a href="category.php?category=health and wellness" class="links">Health & Wellness</a>
+               <a href="category.php?category=book reviews and recommendations" class="links">Book Reviews & Recommendations</a>
+               <a href="category.php?category=education and study tips" class="links">Education & Study Tips</a>
                <a href="all_category.php" class="btn">View All</a>
             </div>
          </div>
@@ -81,7 +74,7 @@
             <p>Authors</p>
             <div class="flex-box">
                <?php
-               $select_authors = $conn->prepare("SELECT DISTINCT name FROM `admin` LIMIT 10");
+               $select_authors = $conn->prepare("(SELECT DISTINCT name FROM `admin`) UNION (SELECT DISTINCT name FROM `users`) LIMIT 10");
                $select_authors->execute();
                if ($select_authors->rowCount() > 0) {
                   while ($fetch_authors = $select_authors->fetch(PDO::FETCH_ASSOC)) {
@@ -90,7 +83,7 @@
                <?php
                   }
                } else {
-                  echo '<p class="empty">no posts added yet!</p>';
+                  echo '<p class="empty">No Posts Added Yet!</p>';
                }
                ?>
                <a href="authors.php" class="btn">View All</a>
@@ -102,11 +95,27 @@
       <h1 class="heading">Latest Posts</h1>
       <div class="box-container">
          <?php
-         $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE status = ? LIMIT 6 ");
+         $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE status = ? ORDER BY date DESC LIMIT 6");
          $select_posts->execute(['active']);
          if ($select_posts->rowCount() > 0) {
             while ($fetch_posts = $select_posts->fetch(PDO::FETCH_ASSOC)) {
-               $post_id = $fetch_posts['id'];
+               $post_id = $fetch_posts['post_id'];
+               $author_name = 'Unknown';
+               if (!empty($fetch_posts['admin_id'])) {
+                  $get_admin = $conn->prepare("SELECT name FROM `admin` WHERE admin_id = ?");
+                  $get_admin->execute([$fetch_posts['admin_id']]);
+                  if ($get_admin->rowCount() > 0) {
+                     $author = $get_admin->fetch(PDO::FETCH_ASSOC);
+                     $author_name = $author['name'];
+                  }
+               } elseif (!empty($fetch_posts['user_id'])) {
+                  $get_user = $conn->prepare("SELECT name FROM `users` WHERE user_id = ?");
+                  $get_user->execute([$fetch_posts['user_id']]);
+                  if ($get_user->rowCount() > 0) {
+                     $author = $get_user->fetch(PDO::FETCH_ASSOC);
+                     $author_name = $author['name'];
+                  }
+               }
                $count_post_comments = $conn->prepare("SELECT * FROM `comments` WHERE post_id = ?");
                $count_post_comments->execute([$post_id]);
                $total_post_comments = $count_post_comments->rowCount();
@@ -118,36 +127,36 @@
          ?>
                <form class="box" method="post">
                   <input type="hidden" name="post_id" value="<?= $post_id; ?>">
-                  <input type="hidden" name="admin_id" value="<?= $fetch_posts['admin_id']; ?>">
                   <div class="post-admin">
                      <i class="fas fa-user"></i>
                      <div>
-                        <a href="author_posts.php?author=<?= $fetch_posts['name']; ?>"><?= $fetch_posts['name']; ?></a>
+                        <a href="author_posts.php?author=<?= $author_name; ?>"><?= $author_name; ?></a>
                         <div><?= $fetch_posts['date']; ?></div>
                      </div>
                   </div>
 
-                  <?php
-                  if ($fetch_posts['image'] != '') {
-                  ?>
+                  <?php if ($fetch_posts['image'] != ''): ?>
                      <img src="uploaded_img/<?= $fetch_posts['image']; ?>" class="post-image" alt="">
-                  <?php
-                  }
-                  ?>
+                  <?php endif; ?>
+
                   <div class="post-title"><?= $fetch_posts['title']; ?></div>
                   <div class="post-content content-150"><?= $fetch_posts['content']; ?></div>
                   <a href="view_post.php?post_id=<?= $post_id; ?>" class="inline-btn">Read more</a>
-                  <a href="category.php?category=<?= $fetch_posts['category']; ?>" class="post-cat"> <i class="fas fa-tag"></i> <span><?= $fetch_posts['category']; ?></span></a>
+                  <a href="category.php?category=<?= $fetch_posts['category']; ?>" class="post-cat">
+                     <i class="fas fa-tag"></i> <span><?= $fetch_posts['category']; ?></span>
+                  </a>
                   <div class="icons">
                      <a href="view_post.php?post_id=<?= $post_id; ?>"><i class="fas fa-comment"></i><span>(<?= $total_post_comments; ?>)</span></a>
-                     <button type="submit" name="like_post"><i class="fas fa-heart" style="<?php if ($confirm_likes->rowCount() > 0) {echo 'color:var(--red);';} ?>  "></i><span>(<?= $total_post_likes; ?>)</span></button>
+                     <button type="submit" name="like_post">
+                        <i class="fas fa-heart" style="<?= $confirm_likes->rowCount() > 0 ? 'color:var(--red);' : ''; ?>"></i>
+                        <span>(<?= $total_post_likes; ?>)</span>
+                     </button>
                   </div>
                </form>
          <?php
             }
-         }
-         else {
-            echo '<p class="empty">no posts added yet!</p>';
+         } else {
+            echo '<p class="empty">No posts added yet!</p>';
          }
          ?>
       </div>
@@ -158,5 +167,4 @@
    <?php include 'components/footer.php'; ?>
    <script src="script.js"></script>
 </body>
-
 </html>

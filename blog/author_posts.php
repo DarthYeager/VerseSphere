@@ -7,13 +7,8 @@
    else {
       header('location: ../login.php');
       exit();
-   };
-   if (isset($_GET['author'])) {
-      $author = $_GET['author'];
    }
-   else {
-      $author = '';
-   }
+   $author = isset($_GET['author']) ? $_GET['author'] : '';
    include 'components/like_post.php';
 ?>
 
@@ -27,17 +22,16 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
    <?php include 'components/user_header.php'; ?>
    <section class="posts-container">
       <div class="box-container">
          <?php
-         $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE name = ? and status = ?");
+         $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE name = ? AND status = ?");
          $select_posts->execute([$author, 'active']);
          if ($select_posts->rowCount() > 0) {
             while ($fetch_posts = $select_posts->fetch(PDO::FETCH_ASSOC)) {
-               $post_id = $fetch_posts['id'];
+               $post_id = $fetch_posts['post_id'];
                $count_post_comments = $conn->prepare("SELECT * FROM `comments` WHERE post_id = ?");
                $count_post_comments->execute([$post_id]);
                $total_post_comments = $count_post_comments->rowCount();
@@ -50,33 +44,33 @@
                <form class="box" method="post">
                   <input type="hidden" name="post_id" value="<?= $post_id; ?>">
                   <input type="hidden" name="admin_id" value="<?= $fetch_posts['admin_id']; ?>">
+                  <input type="hidden" name="user_id" value="<?= $fetch_posts['user_id']; ?>">
                   <div class="post-admin">
                      <i class="fas fa-user"></i>
                      <div>
-                        <a href="author_posts.php?author=<?= $fetch_posts['name']; ?>"><?= $fetch_posts['name']; ?></a>
+                        <a href="author_posts.php?author=<?= urlencode($fetch_posts['name']); ?>"><?= htmlspecialchars($fetch_posts['name']); ?></a>
                         <div><?= $fetch_posts['date']; ?></div>
                      </div>
                   </div>
-                  <?php
-                  if ($fetch_posts['image'] != '') {
-                  ?>
+                  <?php if (!empty($fetch_posts['image'])): ?>
                      <img src="uploaded_img/<?= $fetch_posts['image']; ?>" class="post-image" alt="">
-                  <?php
-                  }
-                  ?>
-                  <div class="post-title"><?= $fetch_posts['title']; ?></div>
-                  <div class="post-content content-150"><?= $fetch_posts['content']; ?></div>
+                  <?php endif; ?>
+                  <div class="post-title"><?= htmlspecialchars($fetch_posts['title']); ?></div>
+                  <div class="post-content content-150"><?= htmlspecialchars($fetch_posts['content']); ?></div>
                   <a href="view_post.php?post_id=<?= $post_id; ?>" class="inline-btn">Read More</a>
                   <div class="icons">
                      <a href="view_post.php?post_id=<?= $post_id; ?>"><i class="fas fa-comment"></i><span>(<?= $total_post_comments; ?>)</span></a>
-                     <button type="submit" name="like_post"><i class="fas fa-heart" style="<?php if ($confirm_likes->rowCount() > 0) {echo 'color:var(--red);';} ?>  "></i><span>(<?= $total_post_likes; ?>)</span></button>
+                     <button type="submit" name="like_post">
+                        <i class="fas fa-heart" style="<?= $confirm_likes->rowCount() > 0 ? 'color:var(--red);' : ''; ?>"></i>
+                        <span>(<?= $total_post_likes; ?>)</span>
+                     </button>
                   </div>
                </form>
          <?php
             }
          }
          else {
-            echo '<p class="empty">no posts found for this author!</p>';
+            echo '<p class="empty">No Posts Found For This Author!</p>';
          }
          ?>
       </div>

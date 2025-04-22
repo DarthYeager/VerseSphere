@@ -27,26 +27,26 @@
 <section class="categories">
    <h1 class="heading">Post Categories</h1>
    <div class="box-container">
-      <div class="box"><span>01</span><a href="category.php?category=nature">Nature</a></div>
-      <div class="box"><span>02</span><a href="category.php?category=eduction">Education</a></div>
-      <div class="box"><span>03</span><a href="category.php?category=pets and animals">Pets and Animals</a></div>
-      <div class="box"><span>04</span><a href="category.php?category=technology">Technology</a></div>
-      <div class="box"><span>05</span><a href="category.php?category=fashion">Fashion</a></div>
-      <div class="box"><span>06</span><a href="category.php?category=entertainment">Entertainment</a></div>
-      <div class="box"><span>07</span><a href="category.php?category=movies">Movies</a></div>
-      <div class="box"><span>08</span><a href="category.php?category=gaming">Gaming</a></div>
-      <div class="box"><span>09</span><a href="category.php?category=music">Music</a></div>
-      <div class="box"><span>10</span><a href="category.php?category=sports">Sports</a></div>
-      <div class="box"><span>11</span><a href="category.php?category=news">News</a></div>
-      <div class="box"><span>12</span><a href="category.php?category=travel">Travel</a></div>
-      <div class="box"><span>13</span><a href="category.php?category=comedy">Comedy</a></div>
-      <div class="box"><span>14</span><a href="category.php?category=design and development">Design and development</a></div>
-      <div class="box"><span>15</span><a href="category.php?category=food and drinks">Food and Drinks</a></div>
-      <div class="box"><span>16</span><a href="category.php?category=lifestyle">Lifestyle</a></div>
-      <div class="box"><span>17</span><a href="category.php?category=health and fitness">Health and Fitness</a></div>
-      <div class="box"><span>18</span><a href="category.php?category=business">Business</a></div>
-      <div class="box"><span>19</span><a href="category.php?category=shopping">Shopping</a></div>
-      <div class="box"><span>20</span><a href="category.php?category=animations">Animations</a></div>
+      <div class="box"><span>01</span><a href="category.php?category=technology and gadgets">Technology & Gadgets</a></div>
+      <div class="box"><span>02</span><a href="category.php?category=personal development">Personal Development</a></div>
+      <div class="box"><span>03</span><a href="category.php?category=health and wellness">Health & Wellness</a></div>
+      <div class="box"><span>04</span><a href="category.php?category=book reviews and recommendations">Book Reviews & Recommendations</a></div>
+      <div class="box"><span>05</span><a href="category.php?category=education and study tips">Education & Study Tips</a></div>
+      <div class="box"><span>06</span><a href="category.php?category=finance and investment">Finance & Investment</a></div>
+      <div class="box"><span>07</span><a href="category.php?category=lifestyle and daily life">Lifestyle & Daily Life</a></div>
+      <div class="box"><span>08</span><a href="category.php?category=travel and exploration">Travel & Exploration</a></div>
+      <div class="box"><span>09</span><a href="category.php?category=food and recipes">Food & Recipes</a></div>
+      <div class="box"><span>10</span><a href="category.php?category=entertainment and pop culture">Entertainment & Pop Culture</a></div>
+      <div class="box"><span>11</span><a href="category.php?category=science and innovation">Science & Innovation</a></div>
+      <div class="box"><span>12</span><a href="category.php?category=career and job tips">Career & Job Tips</a></div>
+      <div class="box"><span>13</span><a href="category.php?category=motivational and inspirational stories">Motivational & Inspirational Stories</a></div>
+      <div class="box"><span>14</span><a href="category.php?category=art and creativity">Art & Creativity</a></div>
+      <div class="box"><span>15</span><a href="category.php?category=social issues and awareness">Social Issues & Awareness</a></div>
+      <div class="box"><span>16</span><a href="category.php?category=coding and web development">Coding & Web Development</a></div>
+      <div class="box"><span>17</span><a href="category.php?category=history and heritage">History & Heritage</a></div>
+      <div class="box"><span>18</span><a href="category.php?category=gaming and esports">Gaming & eSports</a></div>
+      <div class="box"><span>19</span><a href="category.php?category=relationships and self-care">Relationships & Self-Care</a></div>
+      <div class="box"><span>20</span><a href="category.php?category=startups and entrepreneurship">Startups & Entrepreneurship</a></div>
    </div>
 </section>
 

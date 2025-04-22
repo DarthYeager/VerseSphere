@@ -591,6 +591,294 @@ section{
    color:var(--black);
 }
 
+.show-posts .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, 33rem);
+   gap:1.5rem;
+   justify-content: center;
+   align-items: flex-start;
+}
+
+.show-posts .box-container .box{
+   background-color: var(--white);
+   border-radius: .5rem;
+   box-shadow: var(--box-shadow);
+   border:var(--border);
+   padding:2rem;
+   overflow: hidden;
+}
+
+.show-posts .box-container .box .image{
+   height: 20rem;
+   width: 100%;
+   object-fit: contain;
+   margin-bottom: 1rem;
+}
+
+.show-posts .box-container .box .status{
+   font-size: 1.8rem;
+   margin-bottom: 1rem;
+   padding:.5rem 1rem;
+   border-radius: .5rem;
+   color:var(--white);
+   display: inline-block;
+   margin-bottom: 1rem;
+}
+
+.show-posts .box-container .box .title{
+   font-size: 2rem;
+   color:var(--black);
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+   padding:.5rem 0;
+   min-width: 100%;
+}
+
+.show-posts .box-container .box .posts-content{
+   font-size: 1.7rem;
+   color:var(--light-color);
+   line-height: 1.5;
+   padding:1rem 0;
+}
+
+.show-posts .box-container .box .posts-content::after{
+   content: '...';
+}
+
+.show-posts .box-container .box .icons{
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap:1rem;
+   background-color: var(--light-bg);
+   border-radius: .5rem;
+   padding:1.5rem 2rem;
+   border:var(--border);
+   margin:.5rem 0;
+}
+
+.show-posts .box-container .box .icons div{
+   font-size: 1.8rem;
+}
+
+.show-posts .box-container .box .icons div span{
+   color:var(--main-color);
+}
+
+.show-posts .box-container .box .icons div i{
+   color:var(--light-color);
+   margin-right: .5rem;
+}
+
+.read-post form{
+   border-radius: .5rem;
+   border:var(--border);
+   padding:2rem;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+}
+
+.read-post form .status{
+   border-radius: .5rem;
+   padding:1rem 2.5rem;
+   font-size: 2rem;
+   color:var(--white);
+   display: inline-block;
+}
+
+.read-post form .image{
+   width: 100%;
+   border-radius: .5rem;
+   margin-top: 1.5rem;
+}
+
+.read-post form .title{
+   color:var(--black);
+   font-size: 2rem;
+   margin-top: 1.5rem;
+}
+
+.read-post form .content{
+   line-height: 1.5;
+   font-size: 1.8rem;
+   color:var(--light-color);
+   padding:1rem 0;
+   white-space: pre-line;
+}
+
+.read-post form .icons{
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   border-radius: .5rem;
+   border:var(--border);
+   background-color: var(--light-bg);
+   padding:1.5rem 2rem;
+   margin:1rem 0;
+}
+
+.read-post form .icons div{
+   font-size: 1.8rem;
+}
+
+.read-post form .icons span{
+   color:var(--main-color);
+}
+
+.read-post form .icons i{
+   color:var(--light-color);
+   margin-right: .5rem;
+}
+
+.read-post form{
+   border-radius: .5rem;
+   border:var(--border);
+   padding:2rem;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+}
+
+.read-post form .status{
+   border-radius: .5rem;
+   padding:1rem 2.5rem;
+   font-size: 2rem;
+   color:var(--white);
+   display: inline-block;
+}
+
+.read-post form .image{
+   width: 100%;
+   border-radius: .5rem;
+   margin-top: 1.5rem;
+}
+
+.read-post form .title{
+   color:var(--black);
+   font-size: 2rem;
+   margin-top: 1.5rem;
+}
+
+.read-post form .content{
+   line-height: 1.5;
+   font-size: 1.8rem;
+   color:var(--light-color);
+   padding:1rem 0;
+   white-space: pre-line;
+}
+
+.read-post form .icons{
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   border-radius: .5rem;
+   border:var(--border);
+   background-color: var(--light-bg);
+   padding:1.5rem 2rem;
+   margin:1rem 0;
+}
+
+.read-post form .icons div{
+   font-size: 1.8rem;
+}
+
+.read-post form .icons span{
+   color:var(--main-color);
+}
+
+.read-post form .icons i{
+   color:var(--light-color);
+   margin-right: .5rem;
+}
+
+.comments .comment-title{
+   border-top-right-radius: .5rem;
+   border-top-left-radius: .5rem;
+   background-color: var(--black);  
+   padding:2rem;
+   color:var(--white);
+   font-size: 2rem;
+}
+
+.comments .box-container{
+   border-bottom-right-radius: .5rem;
+   border-bottom-left-radius: .5rem;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+   border:var(--border);
+   padding:2rem;
+   display: grid;
+   gap:2rem;
+}
+
+.comments .box-container .box{
+   background-color: var(--light-bg);
+   border-radius: .5rem;
+   padding:1.5rem;
+   border:var(--border);
+}
+
+.comments .box-container .post-title{
+   font-size: 2rem;
+   color:var(--light-color);
+}
+
+.comments .box-container .post-title span{
+   color: var(--black);
+}
+
+.comments .box-container .post-title a{
+   color:var(--main-color);
+   margin-left: .5rem;
+}
+
+.comments .box-container .post-title a:hover{
+   color:var(--black);
+   text-decoration: underline;
+}
+
+.comments .box-container .box .user{
+   display: flex;
+   align-items: center;
+   gap:1rem;
+   margin-bottom: 1.5rem;
+}
+
+.comments .box-container .box .user i{
+   font-size: 2rem;
+   border-radius: .5rem;
+   border:var(--border);
+   height: 4.5rem;
+   width: 5rem;
+   line-height: 4.1rem;
+   background-color: var(--white);
+   text-align: center;
+   color:var(--light-color);
+}
+
+.comments .box-container .box .user .user-info span{
+   font-size: 2rem;
+   color:var(--main-color);
+}
+
+.comments .box-container .box .user .user-info div{
+   color:var(--light-color);
+   font-size: 1.6rem;
+   margin-top: .2rem;
+}
+
+.comments .box-container .box .text{
+   font-size: 1.8rem;
+   color:var(--black);
+   line-height: 1.5;
+   white-space: pre-line;
+   background-color: var(--white);
+   border-radius: .5rem;
+   padding:1.5rem;
+   margin:.5rem 0;
+   border:var(--border);
+}
+
 .comments-container .comment-title{
    background-color: var(--black);
    color:var(--white);

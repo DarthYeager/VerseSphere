@@ -48,7 +48,7 @@
          }
          else {
             if ($new_pass != $empty_pass) {
-               $update_pass = $conn->prepare("UPDATE `users` SET password = ? WHERE id = ?");
+               $update_pass = $conn->prepare("UPDATE `users` SET password = ? WHERE user_id = ?");
                $update_pass->execute([$confirm_pass, $user_id]);
                $message[] = 'Password updated successfully!';
             }

@@ -13,7 +13,7 @@
       $delete_image->execute([$p_id]);
       $fetch_delete_image = $delete_image->fetch(PDO::FETCH_ASSOC);
       if($fetch_delete_image['image'] != ''){
-         unlink('../uploaded_img/'.$fetch_delete_image['image']);
+         unlink('uploaded_img/'.$fetch_delete_image['image']);
       }
       $delete_post = $conn->prepare("DELETE FROM `posts` WHERE post_id = ?");
       $delete_post->execute([$p_id]);
@@ -56,7 +56,7 @@
       <form method="post" class="box">
          <input type="hidden" name="post_id" value="<?= $post_id; ?>">
          <?php if($fetch_posts['image'] != ''){ ?>
-            <img src="../uploaded_img/<?= $fetch_posts['image']; ?>" class="image" alt="">
+            <img src="uploaded_img/<?= $fetch_posts['image']; ?>" class="image" alt="">
          <?php } ?>
          <div class="status" style="background-color:<?php if($fetch_posts['status'] == 'active'){echo 'limegreen'; }else{echo 'coral';}; ?>;"><?= $fetch_posts['status']; ?></div>
             <div class="title"><?= $fetch_posts['title']; ?></div>
@@ -66,16 +66,16 @@
             <div class="comments"><i class="fas fa-comment"></i><span><?= $total_post_comments; ?></span></div>
          </div>
          <div class="flex-btn">
-            <a href="edit_post.php?id=<?= $post_id; ?>" class="option-btn">edit</a>
-            <button type="submit" name="delete" class="delete-btn" onclick="return confirm('delete this post?');">delete</button>
+            <a href="edit_post.php?post_id=<?= $post_id; ?>" class="option-btn">Edit</a>
+            <button type="submit" name="delete" class="delete-btn" onclick="return confirm('delete this post?');">Delete</button>
          </div>
-         <a href="read_post.php?post_id=<?= $post_id; ?>" class="btn">view post</a>
+         <a href="read_post.php?post_id=<?= $post_id; ?>" class="btn">View Post</a>
       </form>
       <?php
             }
          }
          else{
-            echo '<p class="empty">no posts added yet! <a href="add_posts.php" class="btn" style="margin-top:1.5rem;">add post</a></p>';
+            echo '<p class="empty">No Posts Added Yet! <a href="add_blogs.php" class="btn" style="margin-top:1.5rem;">Add Post</a></p>';
          }
       ?>
    </div>

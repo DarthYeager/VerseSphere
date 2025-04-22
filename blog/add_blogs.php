@@ -20,15 +20,15 @@
       $image = filter_var($image, FILTER_SANITIZE_STRING);
       $image_size = $_FILES['image']['size'];
       $image_tmp_name = $_FILES['image']['tmp_name'];
-      $image_folder = '../uploaded_img/'.$image;
+      $image_folder = 'uploaded_img/'.$image;
       $select_image = $conn->prepare("SELECT * FROM `posts` WHERE image = ? AND user_id = ?");
       $select_image->execute([$image, $user_id]);
       if(isset($image)){
          if($select_image->rowCount() > 0 AND $image != ''){
-            $message[] = 'Image name repeated!';
+            $message[] = 'Image Name Repeated!';
          }
          elseif($image_size > 2000000){
-            $message[] = 'Images size is too large!';
+            $message[] = 'Images Size Is Too Large!';
          }
          else{
             move_uploaded_file($image_tmp_name, $image_folder);
@@ -38,7 +38,7 @@
          $image = '';
       }
       if($select_image->rowCount() > 0 AND $image != ''){
-         $message[] = 'Please rename your image!';
+         $message[] = 'Please Rename Your Image!';
       }
       else{
          $insert_post = $conn->prepare("INSERT INTO `posts`(user_id, name, title, content, category, image, status) VALUES(?,?,?,?,?,?,?)");
@@ -60,15 +60,15 @@
       $image = filter_var($image, FILTER_SANITIZE_STRING);
       $image_size = $_FILES['image']['size'];
       $image_tmp_name = $_FILES['image']['tmp_name'];
-      $image_folder = '../uploaded_img/'.$image;
+      $image_folder = 'uploaded_img/'.$image;
       $select_image = $conn->prepare("SELECT * FROM `posts` WHERE image = ? AND user_id = ?");
       $select_image->execute([$image, $user_id]); 
       if(isset($image)){
          if($select_image->rowCount() > 0 AND $image != ''){
-            $message[] = 'Image name repeated!';
+            $message[] = 'Image Name Repeated!';
          }
          elseif($image_size > 2000000){
-            $message[] = 'Images size is too large!';
+            $message[] = 'Images Size Is Too Large!';
          }
          else{
             move_uploaded_file($image_tmp_name, $image_folder);
@@ -78,7 +78,7 @@
          $image = '';
       }
       if($select_image->rowCount() > 0 AND $image != ''){
-         $message[] = 'Please rename your image!';
+         $message[] = 'Please Rename Your Image!';
       }else{
          $insert_post = $conn->prepare("INSERT INTO `posts`(user_id, name, title, content, category, image, status) VALUES(?,?,?,?,?,?,?)");
          $insert_post->execute([$user_id, $name, $title, $content, $category, $image, $status]);
@@ -101,7 +101,7 @@
 
 <?php include 'components/user_header.php' ?>
 <section class="post-editor">
-   <h1 class="heading"> Add new post</h1>
+   <h1 class="heading"> Add New Post</h1>
    <form action="" method="post" enctype="multipart/form-data">
       <input type="hidden" name="name" value="<?= $fetch_profile['name']; ?>">
       <p>Post Title <span>*</span></p>
@@ -111,27 +111,26 @@
       <p>Post Category <span>*</span></p>
       <select name="category" class="box" required>
          <option value="" selected disabled>-- Select Category* </option>
-         <option value="nature">Nature</option>
-         <option value="education">Education</option>
-         <option value="pets and animals">Pets and Animals</option>
-         <option value="technology">Technology</option>
-         <option value="fashion">Fashion</option>
-         <option value="entertainment">Entertainment</option>
-         <option value="movies and animations">Movies</option>
-         <option value="gaming">Gaming</option>
-         <option value="music">Music</option>
-         <option value="sports">Sports</option>
-         <option value="news">News</option>
-         <option value="travel">Travel</option>
-         <option value="comedy">Comedy</option>
-         <option value="design and development">Design and Development</option>
-         <option value="food and drinks">Food and Drinks</option>
-         <option value="lifestyle">Lifestyle</option>
-         <option value="personal">Personal</option>
-         <option value="health and fitness">Health and Fitness</option>
-         <option value="business">Business</option>
-         <option value="shopping">Shopping</option>
-         <option value="animations">Animations</option>
+         <option value="technology and gadgets">Technology & Gadgets</option>
+         <option value="personal development">Personal Development</option>
+         <option value="health and wellness">Health & Wellness</option>
+         <option value="book reviews and recommendations">Book Reviews & Recommendations</option>
+         <option value="education and study tips">Education & Study Tips</option>
+         <option value="finance and investment">Finance & Investment</option>
+         <option value="lifestyle and daily life">Lifestyle & Daily Life</option>
+         <option value="travel and exploration">Travel & Exploration</option>
+         <option value="food and recipes">Food & Recipes</option>
+         <option value="entertainment and pop culture">Entertainment & Pop Culture</option>
+         <option value="science and innovation">Science & Innovation</option>
+         <option value="career and job tips">Career & Job Tips</option>
+         <option value="motivational and inspirational stories">Motivational & Inspirational Stories</option>
+         <option value="art and creativity">Art & Creativity</option>
+         <option value="social issues and awareness">Social Issues & Awareness</option>
+         <option value="coding and web development">Coding & Web Development</option>
+         <option value="history and heritage">History & Heritage</option>
+         <option value="gaming and esports">Gaming & eSports</option>
+         <option value="relationships and self-care">Relationships & Self-Care</option>
+         <option value="startups and entrepreneurship">Startups & Entrepreneurship</option>
       </select>
       <p>Post Image</p>
       <input type="file" name="image" class="box" accept="image/jpg, image/jpeg, image/png, image/webp">

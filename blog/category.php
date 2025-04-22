@@ -7,7 +7,7 @@
    else {
       header('location: ../login.php');
       exit();
-   };
+   }
    if (isset($_GET['category'])) {
       $category = $_GET['category'];
    }
@@ -33,11 +33,28 @@
       <h1 class="heading">Post Categories</h1>
       <div class="box-container">
          <?php
-         $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE category = ? and status = ?");
+         $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE category = ? AND status = ?");
          $select_posts->execute([$category, 'active']);
-         if ($select_posts->rowCount() > 0){
-            while ($fetch_posts = $select_posts->fetch(PDO::FETCH_ASSOC)){
+         if ($select_posts->rowCount() > 0) {
+            while ($fetch_posts = $select_posts->fetch(PDO::FETCH_ASSOC)) {
                $post_id = $fetch_posts['post_id'];
+               $author_name = 'Unknown';
+               if (!empty($fetch_posts['user_id'])) {
+                  $get_user = $conn->prepare("SELECT name FROM `users` WHERE user_id = ?");
+                  $get_user->execute([$fetch_posts['user_id']]);
+                  if ($get_user->rowCount() > 0) {
+                     $author_data = $get_user->fetch(PDO::FETCH_ASSOC);
+                     $author_name = $author_data['name'];
+                  }
+               }
+               elseif (!empty($fetch_posts['admin_id'])) {
+                  $get_admin = $conn->prepare("SELECT name FROM `admin` WHERE admin_id = ?");
+                  $get_admin->execute([$fetch_posts['admin_id']]);
+                  if ($get_admin->rowCount() > 0) {
+                     $admin_data = $get_admin->fetch(PDO::FETCH_ASSOC);
+                     $author_name = $admin_data['name'];
+                  }
+               }
                $count_post_comments = $conn->prepare("SELECT * FROM `comments` WHERE post_id = ?");
                $count_post_comments->execute([$post_id]);
                $total_post_comments = $count_post_comments->rowCount();
@@ -49,34 +66,32 @@
          ?>
                <form class="box" method="post">
                   <input type="hidden" name="post_id" value="<?= $post_id; ?>">
-                  <input type="hidden" name="admin_id" value="<?= $fetch_posts['admin_id']; ?>">
                   <div class="post-admin">
                      <i class="fas fa-user"></i>
                      <div>
-                        <a href="author_posts.php?author=<?= $fetch_posts['name']; ?>"><?= $fetch_posts['name']; ?></a>
+                        <a href="author_posts.php?author=<?= urlencode($author_name); ?>"><?= $author_name; ?></a>
                         <div><?= $fetch_posts['date']; ?></div>
                      </div>
                   </div>
-                  <?php
-                  if ($fetch_posts['image'] != '') {
-                  ?>
+                  <?php if ($fetch_posts['image'] != '') { ?>
                      <img src="uploaded_img/<?= $fetch_posts['image']; ?>" class="post-image" alt="">
-                  <?php
-                  }
-                  ?>
+                  <?php } ?>
                   <div class="post-title"><?= $fetch_posts['title']; ?></div>
                   <div class="post-content content-150"><?= $fetch_posts['content']; ?></div>
                   <a href="view_post.php?post_id=<?= $post_id; ?>" class="inline-btn">read more</a>
                   <div class="icons">
                      <a href="view_post.php?post_id=<?= $post_id; ?>"><i class="fas fa-comment"></i><span>(<?= $total_post_comments; ?>)</span></a>
-                     <button type="submit" name="like_post"><i class="fas fa-heart" style="<?php if ($confirm_likes->rowCount() > 0) {echo 'color:var(--red);';} ?>  "></i><span>(<?= $total_post_likes; ?>)</span></button>
+                     <button type="submit" name="like_post">
+                        <i class="fas fa-heart" style="<?= ($confirm_likes->rowCount() > 0) ? 'color:var(--red);' : ''; ?>"></i>
+                        <span>(<?= $total_post_likes; ?>)</span>
+                     </button>
                   </div>
                </form>
          <?php
             }
          }
          else {
-            echo '<p class="empty">no posts found for this category!</p>';
+            echo '<p class="empty">No Posts Found For This Category!</p>';
          }
          ?>
       </div>

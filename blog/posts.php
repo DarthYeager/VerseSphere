@@ -31,7 +31,7 @@
          $select_posts->execute(['active']);
          if ($select_posts->rowCount() > 0) {
             while ($fetch_posts = $select_posts->fetch(PDO::FETCH_ASSOC)) {
-               $post_id = $fetch_posts['id'];
+               $post_id = $fetch_posts['post_id'];
                $count_post_comments = $conn->prepare("SELECT * FROM `comments` WHERE post_id = ?");
                $count_post_comments->execute([$post_id]);
                $total_post_comments = $count_post_comments->rowCount();
@@ -71,7 +71,7 @@
             }
          }
          else {
-            echo '<p class="empty">no posts added yet!</p>';
+            echo '<p class="empty">No Posts Added Yet!</p>';
          }
          ?>
       </div>
