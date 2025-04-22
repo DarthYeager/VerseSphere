@@ -45,7 +45,7 @@
                 <p>Number: <span><?php echo htmlspecialchars($fetch_message['number']); ?></span></p>
                 <p>Email: <span><?php echo htmlspecialchars($fetch_message['email']); ?></span></p>
                 <p>Message: <span><?php echo nl2br(htmlspecialchars($fetch_message['message'])); ?></span></p>
-                <a href="admin_contacts.php?delete=<?php echo $fetch_message['id']; ?>" 
+                <a href="admin_contacts.php?delete=<?php echo $fetch_message['msg_id']; ?>" 
                    onclick="return confirm('Delete this message?');" 
                    class="delete-btn">
                    Delete Message

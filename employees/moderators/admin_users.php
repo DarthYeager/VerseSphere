@@ -1,14 +1,14 @@
 <?php
     include '../components/connect.php';
     session_start();
-    $admin_id = $_SESSION['admin_id'];
-    if (!isset($admin_id)) {
+    $employee_id = $_SESSION['employee_id'];
+    if (!isset($employee_id)) {
         header('location:login.php');
         exit();
     }
     if (isset($_GET['delete'])) {
         $delete_id = $_GET['delete'];
-        $delete_query = $conn->prepare("DELETE FROM `admins` WHERE id = ?");
+        $delete_query = $conn->prepare("DELETE FROM `employees` WHERE employee_id = ?");
         $delete_query->execute([$delete_id]);
         header('location:admin_users.php');
         exit();
@@ -39,7 +39,7 @@
                 <p>Email: <span><?php echo htmlspecialchars($fetch_users['email']); ?></span></p>
                 <p>User Type: <span style="color:<?php echo ($fetch_users['user_type'] == 'admin') ? 'var(--orange)' : ''; ?>">
                     <?php echo htmlspecialchars($fetch_users['user_type']); ?></span></p>
-                <a href="admin_users.php?delete=<?php echo $fetch_users['id']; ?>" onclick="return confirm('Delete this user?');" class="delete-btn">Delete User</a>
+                <a href="admin_users.php?delete=<?php echo $fetch_users['user_id']; ?>" onclick="return confirm('Delete this user?');" class="delete-btn">Delete User</a>
             </div>
             <?php
                 }

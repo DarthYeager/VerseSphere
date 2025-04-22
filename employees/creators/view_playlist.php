@@ -75,7 +75,7 @@
       $select_playlist->execute([$get_id, $employee_id]);
       if($select_playlist->rowCount() > 0){
          while($fetch_playlist = $select_playlist->fetch(PDO::FETCH_ASSOC)){
-            $playlist_id = $fetch_playlist['id'];
+            $playlist_id = $fetch_playlist['playlist_id'];
             $count_videos = $conn->prepare("SELECT * FROM `contents` WHERE playlist_id = ?");
             $count_videos->execute([$playlist_id]);
             $total_videos = $count_videos->rowCount();

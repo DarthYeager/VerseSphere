@@ -18,5 +18,21 @@ window.onscroll = () =>{
 
 document.querySelector('#close-update').onclick = () =>{
     document.querySelector('.edit-product-form').style.display = 'none';
-    window.location.href = 'admin_products.php';
+    window.location.href = 'products.php';
+}
+
+function toggleProductType(value) {
+    const priceInput = document.getElementById('price_input');
+    const bookInput = document.getElementById('book_input');
+    if (value === 'paid') {
+        priceInput.required = true;
+        priceInput.style.display = 'block';
+        bookInput.required = false;
+        bookInput.style.display = 'none';
+    } else if (value === 'free') {
+        priceInput.required = false;
+        priceInput.style.display = 'none';
+        bookInput.required = true;
+        bookInput.style.display = 'block';
+    }
 }
