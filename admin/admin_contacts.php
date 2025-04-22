@@ -32,7 +32,10 @@
         <h1 class="heading">Messages</h1>
         <div class="box-container">
             <?php
-                $stmt = $conn->query("SELECT * FROM `contact`");
+                $stmt = $conn->prepare("SELECT * FROM `contact` WHERE platform = :platform");
+                $platform = 'Home Page';
+                $stmt->bindParam(':platform', $platform, PDO::PARAM_STR);
+                $stmt->execute();
                 if ($stmt->rowCount() > 0) {
                     while ($fetch_contact = $stmt->fetch(PDO::FETCH_ASSOC)) {
             ?>
@@ -46,7 +49,7 @@
             <?php
                     }
                 } else {
-                    echo '<p class="empty">You have no messages!</p>';
+                    echo '<p class="empty">You Have No Messages!</p>';
                 }
             ?>
         </div>

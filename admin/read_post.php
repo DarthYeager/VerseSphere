@@ -13,7 +13,7 @@ if(isset($_POST['delete'])){
    $delete_image->execute([$p_id]);
    $fetch_delete_image = $delete_image->fetch(PDO::FETCH_ASSOC);
    if($fetch_delete_image['image'] != ''){
-      unlink('../uploaded_img/'.$fetch_delete_image['image']);
+      unlink('../blog/uploaded_img/'.$fetch_delete_image['image']);
    }
    $delete_post = $conn->prepare("DELETE FROM `posts` WHERE post_id = ?");
    $delete_post->execute([$p_id]);
@@ -62,7 +62,7 @@ if(isset($_POST['delete_comment'])){
       <input type="hidden" name="post_id" value="<?= $post_id; ?>">
       <div class="status" style="background-color:<?php if($fetch_posts['status'] == 'active'){echo 'limegreen'; }else{echo 'coral';}; ?>;"><?= $fetch_posts['status']; ?></div>
       <?php if($fetch_posts['image'] != ''){ ?>
-         <img src="../uploaded_img/<?= $fetch_posts['image']; ?>" class="image" alt="">
+         <img src="../blog/uploaded_img/<?= $fetch_posts['image']; ?>" class="image" alt="">
       <?php } ?>
       <div class="title"><?= $fetch_posts['title']; ?></div>
       <div class="content"><?= $fetch_posts['content']; ?></div>
@@ -71,8 +71,8 @@ if(isset($_POST['delete_comment'])){
          <div class="comments"><i class="fas fa-comment"></i><span><?= $total_post_comments; ?></span></div>
       </div>
       <div class="flex-btn">
-         <a href="edit_post.php?id=<?= $post_id; ?>" class="inline-option-btn">Edit</a>
-         <button type="submit" name="delete" class="inline-delete-btn" onclick="return confirm('delete this post?');">delete</button>
+         <a href="edit_post.php?post_id=<?= $post_id; ?>" class="inline-option-btn">Edit</a>
+         <button type="submit" name="delete" class="inline-delete-btn" onclick="return confirm('delete this post?');">Delete</button>
          <a href="view_posts.php" class="inline-option-btn">Go Back</a>
       </div>
    </form>
@@ -109,7 +109,7 @@ if(isset($_POST['delete_comment'])){
    <?php
          }
       }else{
-         echo '<p class="empty">no comments added yet!</p>';
+         echo '<p class="empty">No Comments Added Yet!</p>';
       }
    ?>
    </div>

@@ -342,7 +342,7 @@ section{
    font-size: 1.8rem;
    color:var(--light-color);
    padding-top: 1rem;
-}
+} 
 
 .post-editor form p span{
    color:var(--red);

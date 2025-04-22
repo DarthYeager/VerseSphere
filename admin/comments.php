@@ -8,7 +8,7 @@ if(!isset($admin_id)){
 if(isset($_POST['delete_comment'])){
    $comment_id = $_POST['comment_id'];
    $comment_id = filter_var($comment_id, FILTER_SANITIZE_STRING);
-   $delete_comment = $conn->prepare("DELETE FROM `comments` WHERE id = ?");
+   $delete_comment = $conn->prepare("DELETE FROM `comments` WHERE comment_id = ?");
    $delete_comment->execute([$comment_id]);
    $message[] = 'Comment Delete!';
 }
@@ -38,11 +38,11 @@ if(isset($_POST['delete_comment'])){
             while($fetch_comments = $select_comments->fetch(PDO::FETCH_ASSOC)){
       ?>
       <?php
-         $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE id = ?");
+         $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE post_id = ?");
          $select_posts->execute([$fetch_comments['post_id']]);
          while($fetch_posts = $select_posts->fetch(PDO::FETCH_ASSOC)){
       ?>
-      <div class="post-title"> from : <span><?= $fetch_posts['title']; ?></span> <a href="read_post.php?post_id=<?= $fetch_posts['id']; ?>" >View Post</a></div>
+      <div class="post-title"> from : <span><?= $fetch_posts['title']; ?></span> <a href="read_post.php?post_id=<?= $fetch_posts['post_id']; ?>" >View Post</a></div>
       <?php
          }
       ?>
@@ -56,21 +56,18 @@ if(isset($_POST['delete_comment'])){
       </div>
       <div class="text"><?= $fetch_comments['comment']; ?></div>
       <form action="" method="POST">
-         <input type="hidden" name="comment_id" value="<?= $fetch_comments['id']; ?>">
-         <button type="submit" class="inline-delete-btn" name="delete_comment" onclick="return confirm('delete this comment?');">delete comment</button>
+         <input type="hidden" name="comment_id" value="<?= $fetch_comments['comment_id']; ?>">
+         <button type="submit" class="inline-delete-btn" name="delete_comment" onclick="return confirm('delete this comment?');">Delete Comment</button>
       </form>
    </div>
    <?php
          }
       }else{
-         echo '<p class="empty">no comments added yet!</p>';
+         echo '<p class="empty">No Comments Added Yet!</p>';
       }
    ?>
    </div>
-
 </section>
-
 <script src="admin_script.js"></script>
-
 </body>
 </html>

@@ -14,7 +14,7 @@ if(isset($_POST['submit'])){
       header('location:dashboard.php');
    }
    else{
-      $message[] = 'Incorrect username or password!';
+      $message[] = 'Incorrect Username Or Password!';
    }
 }
 ?>

@@ -6,7 +6,7 @@ if(!isset($admin_id)){
    header('location:admin_login.php');
 }
 if(isset($_POST['save'])){
-   $post_id = $_GET['id'];
+   $post_id = $_GET['post_id'];
    $title = $_POST['title'];
    $title = filter_var($title, FILTER_SANITIZE_STRING);
    $content = $_POST['content'];
@@ -15,7 +15,7 @@ if(isset($_POST['save'])){
    $category = filter_var($category, FILTER_SANITIZE_STRING);
    $status = $_POST['status'];
    $status = filter_var($status, FILTER_SANITIZE_STRING);
-   $update_post = $conn->prepare("UPDATE `posts` SET title = ?, content = ?, category = ?, status = ? WHERE id = ?");
+   $update_post = $conn->prepare("UPDATE `posts` SET title = ?, content = ?, category = ?, status = ? WHERE post_id = ?");
    $update_post->execute([$title, $content, $category, $status, $post_id]);
    $message[] = 'Post Updated!';
    $old_image = $_POST['old_image'];
@@ -23,22 +23,22 @@ if(isset($_POST['save'])){
    $image = filter_var($image, FILTER_SANITIZE_STRING);
    $image_size = $_FILES['image']['size'];
    $image_tmp_name = $_FILES['image']['tmp_name'];
-   $image_folder = '../uploaded_img/'.$image;
+   $image_folder = '../blog/uploaded_img/'.$image;
    $select_image = $conn->prepare("SELECT * FROM `posts` WHERE image = ? AND admin_id = ?");
    $select_image->execute([$image, $admin_id]);
    if(!empty($image)){
       if($image_size > 2000000){
-         $message[] = 'Images size is too large!';
+         $message[] = 'Images Size Is Too Large!';
       }
       elseif($select_image->rowCount() > 0 AND $image != ''){
-         $message[] = 'Please rename your image!';
+         $message[] = 'Please Rename Your Image!';
       }
       else{
-         $update_image = $conn->prepare("UPDATE `posts` SET image = ? WHERE id = ?");
+         $update_image = $conn->prepare("UPDATE `posts` SET image = ? WHERE post_id = ?");
          move_uploaded_file($image_tmp_name, $image_folder);
          $update_image->execute([$image, $post_id]);
          if($old_image != $image AND $old_image != ''){
-            unlink('../uploaded_img/'.$old_image);
+            unlink('../blog/uploaded_img/'.$old_image);
          } 
          $message[] = 'Image Updated!';
       }
@@ -47,13 +47,13 @@ if(isset($_POST['save'])){
 if(isset($_POST['delete_post'])){
    $post_id = $_POST['post_id'];
    $post_id = filter_var($post_id, FILTER_SANITIZE_STRING);
-   $delete_image = $conn->prepare("SELECT * FROM `posts` WHERE id = ?");
+   $delete_image = $conn->prepare("SELECT * FROM `posts` WHERE post_id = ?");
    $delete_image->execute([$post_id]);
    $fetch_delete_image = $delete_image->fetch(PDO::FETCH_ASSOC);
    if($fetch_delete_image['image'] != ''){
-      unlink('../uploaded_img/'.$fetch_delete_image['image']);
+      unlink('../blog/uploaded_img/'.$fetch_delete_image['image']);
    }
-   $delete_post = $conn->prepare("DELETE FROM `posts` WHERE id = ?");
+   $delete_post = $conn->prepare("DELETE FROM `posts` WHERE post_id = ?");
    $delete_post->execute([$post_id]);
    $delete_comments = $conn->prepare("DELETE FROM `comments` WHERE post_id = ?");
    $delete_comments->execute([$post_id]);
@@ -63,15 +63,15 @@ if(isset($_POST['delete_image'])){
    $empty_image = '';
    $post_id = $_POST['post_id'];
    $post_id = filter_var($post_id, FILTER_SANITIZE_STRING);
-   $delete_image = $conn->prepare("SELECT * FROM `posts` WHERE id = ?");
+   $delete_image = $conn->prepare("SELECT * FROM `posts` WHERE post_id = ?");
    $delete_image->execute([$post_id]);
    $fetch_delete_image = $delete_image->fetch(PDO::FETCH_ASSOC);
    if($fetch_delete_image['image'] != ''){
-      unlink('../uploaded_img/'.$fetch_delete_image['image']);
+      unlink('../blog/uploaded_img/'.$fetch_delete_image['image']);
    }
-   $unset_image = $conn->prepare("UPDATE `posts` SET image = ? WHERE id = ?");
+   $unset_image = $conn->prepare("UPDATE `posts` SET image = ? WHERE post_id = ?");
    $unset_image->execute([$empty_image, $post_id]);
-   $message[] = 'Image deleted successfully!';
+   $message[] = 'Image Deleted Successfully!';
 }
 ?>
 
@@ -91,54 +91,33 @@ if(isset($_POST['delete_image'])){
 <section class="post-editor">
    <h1 class="heading">Edit Post</h1>
    <?php
-      $post_id = $_GET['id'];
-      $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE id = ?");
+      $post_id = $_GET['post_id'];
+      $select_posts = $conn->prepare("SELECT * FROM `posts` WHERE post_id = ?");
       $select_posts->execute([$post_id]);
       if($select_posts->rowCount() > 0){
          while($fetch_posts = $select_posts->fetch(PDO::FETCH_ASSOC)){
    ?>
    <form action="" method="post" enctype="multipart/form-data">
       <input type="hidden" name="old_image" value="<?= $fetch_posts['image']; ?>">
-      <input type="hidden" name="post_id" value="<?= $fetch_posts['id']; ?>">
+      <input type="hidden" name="post_id" value="<?= $fetch_posts['post_id']; ?>">
       <p>post status <span>*</span></p>
       <select name="status" class="box" required>
          <option value="<?= $fetch_posts['status']; ?>" selected><?= $fetch_posts['status']; ?></option>
-         <option value="active">active</option>
-         <option value="deactive">deactive</option>
+         <option value="active">Active</option>
+         <option value="deactive">Deactive</option>
       </select>
-      <p>post title <span>*</span></p>
-      <input type="text" name="title" maxlength="100" required placeholder="add post title" class="box" value="<?= $fetch_posts['title']; ?>">
-      <p>post content <span>*</span></p>
-      <textarea name="content" class="box" required maxlength="10000" placeholder="write your content..." cols="30" rows="10"><?= $fetch_posts['content']; ?></textarea>
-      <p>post category <span>*</span></p>
+      <p>Post Title <span>*</span></p>
+      <input type="text" name="title" maxlength="100" required placeholder="Add Post Title" class="box" value="<?= $fetch_posts['title']; ?>">
+      <p>Post Content <span>*</span></p>
+      <textarea name="content" class="box" required maxlength="10000" placeholder="Write Your Content..." cols="30" rows="10"><?= $fetch_posts['content']; ?></textarea>
+      <p>Post Category <span>*</span></p>
       <select name="category" class="box" required>
-         <option value="<?= $fetch_posts['category']; ?>" selected><?= $fetch_posts['category']; ?></option>
-         <option value="nature">Nature</option>
-         <option value="education">Education</option>
-         <option value="pets and animals">Pets and Animals</option>
-         <option value="technology">Technology</option>
-         <option value="fashion">Fashion</option>
-         <option value="entertainment">Entertainment</option>
-         <option value="movies and animations">Movies</option>
-         <option value="gaming">Gaming</option>
-         <option value="music">Music</option>
-         <option value="sports">Sports</option>
-         <option value="news">News</option>
-         <option value="travel">Travel</option>
-         <option value="comedy">Comedy</option>
-         <option value="design and development">Design and Development</option>
-         <option value="food and drinks">Food and Drinks</option>
-         <option value="lifestyle">Lifestyle</option>
-         <option value="personal">Personal</option>
-         <option value="health and fitness">Health and Fitness</option>
-         <option value="business">Business</option>
-         <option value="shopping">Shopping</option>
-         <option value="animations">Animations</option>
+         <option value="notice">Notice</option>
       </select>
       <p>Post Image</p>
       <input type="file" name="image" class="box" accept="image/jpg, image/jpeg, image/png, image/webp">
       <?php if($fetch_posts['image'] != ''){ ?>
-         <img src="../uploaded_img/<?= $fetch_posts['image']; ?>" class="image" alt="">
+         <img src="../blog/uploaded_img/<?= $fetch_posts['image']; ?>" class="image" alt="">
          <input type="submit" value="delete image" class="inline-delete-btn" name="delete_image">
       <?php } ?>
       <div class="flex-btn">
@@ -150,7 +129,7 @@ if(isset($_POST['delete_image'])){
    <?php
          }
       }else{
-         echo '<p class="empty">no posts found!</p>';
+         echo '<p class="empty">No Posts Found!</p>';
    ?>
    <div class="flex-btn">
       <a href="view_posts.php" class="option-btn">View Posts</a>
