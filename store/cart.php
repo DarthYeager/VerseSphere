@@ -70,17 +70,22 @@
                             $grand_total += $sub_total;
             ?>
             <div class="box">
-                <a href="cart.php?delete=<?php echo $fetch_cart['id']; ?>" class="fas fa-times" onclick="return confirm('Delete this from cart?');"></a>
-                <img src="<?php echo htmlspecialchars($fetch_cart['image']); ?>" alt="">
-                <div class="name"> <?php echo htmlspecialchars($fetch_cart['name']); ?> </div>
-                <div class="price">₹<?php echo $fetch_cart['price']; ?>/-</div>
-                <form action="" method="post">
-                    <input type="hidden" name="cart_id" value="<?php echo $fetch_cart['id']; ?>">
-                    <input type="number" min="1" name="cart_quantity" value="<?php echo $fetch_cart['quantity']; ?>">
+                <a href="cart.php?delete=<?= $fetch_cart['cart_id']; ?>" class="fas fa-times" onclick="return confirm('Delete this from cart?');"></a>
+                <img src="../employees/partner_managers/books/<?php echo htmlspecialchars($fetch_cart['image']); ?>" alt="">
+                <div class="name"><strong>Name:</strong> <?= htmlspecialchars($fetch_cart['name']); ?></div>
+                <div class="author"><strong>Author:</strong> <?= htmlspecialchars($fetch_cart['author'] ?? 'N/A'); ?></div>
+                <div class="category"><strong>Category:</strong> <?= htmlspecialchars($fetch_cart['category'] ?? 'N/A'); ?></div>
+                <div class="description"><strong>Description:</strong> <?= htmlspecialchars($fetch_cart['description'] ?? 'No description'); ?></div>
+                <div class="price"><strong>Price:</strong> ₹<?= $fetch_cart['price']; ?>/-</div>
+                <form action="" method="post" class="update-form">
+                    <input type="hidden" name="cart_id" value="<?= $fetch_cart['cart_id']; ?>">
+                    <label style="display: block; margin-bottom: 6px; color: #333; font-size: 14px;"><strong>Quantity:</strong></label>
+                    <input type="number" min="1" name="cart_quantity" value="<?= $fetch_cart['quantity']; ?>" class="qty">
                     <input type="submit" name="update_cart" value="Update" class="option-btn">
                 </form>
-                <div class="sub-total"> Sub Total : <span>₹<?php echo $sub_total; ?>/-</span></div>
+                <div class="sub-total"><strong>Sub Total:</strong> <span>₹<?= $sub_total; ?>/-</span></div>
             </div>
+
             <?php
                         }
                     } else {

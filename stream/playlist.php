@@ -45,7 +45,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Playlists</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -61,7 +61,7 @@
             $count_videos = $conn->prepare("SELECT * FROM `contents` WHERE playlist_id = ?");
             $count_videos->execute([$playlist_id]);
             $total_videos = $count_videos->rowCount();
-            $select_employee = $conn->prepare("SELECT * FROM `employee` WHERE employee_id = ? LIMIT 1");
+            $select_employee = $conn->prepare("SELECT * FROM `employees` WHERE employee_id = ? LIMIT 1");
             $select_employee->execute([$fetch_playlist['employee_id']]);
             $fetch_employee = $select_employee->fetch(PDO::FETCH_ASSOC);
             $select_bookmark = $conn->prepare("SELECT * FROM `bookmarks` WHERE user_id = ? AND playlist_id = ?");
@@ -89,7 +89,7 @@
             </div>
             <div class="col">
                <div class="employee">
-                  <img src="uploaded_files/<?= $fetch_employee['image']; ?>" alt="">
+                  <img src="../uploaded_files/employee_images/<?= $fetch_employee['image']; ?>" alt="">
                   <div>
                      <h3><?= $fetch_employee['name']; ?></h3>
                      <span><?= $fetch_employee['profession']; ?></span>
@@ -119,7 +119,7 @@
             while ($fetch_content = $select_content->fetch(PDO::FETCH_ASSOC)) {
          ?>
                <a href="watch_video.php?get_id=<?= $fetch_content['content_id']; ?>" class="box">
-                  <i class="fas fa-play"></i>
+                  <i class="fas fa-play"></i> 
                   <img src="uploaded_files/<?= $fetch_content['thumb']; ?>" alt="">
                   <h3><?= $fetch_content['title']; ?></h3>
                </a>

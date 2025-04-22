@@ -8,9 +8,16 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 if (isset($_POST['add_to_cart'])) {
     $product_name = $_POST['product_name'];
-    $product_price = $_POST['product_price'];
+    $product_author = $_POST['product_author'];
+    $product_category = $_POST['product_category'];
+    $product_description = $_POST['product_description'];
+    $product_type = $_POST['product_type'];
+    $product_price = ($product_type === 'paid') ? $_POST['product_price'] : 0;
+    $book_file = ($product_type === 'free') ? $_FILES['book']['name'] : null;
+    $book_tmp_name = ($product_type === 'free') ? $_FILES['book']['tmp_name'] : null;
+    $book_folder = ($book_file) ? '../employees/partner_managers/books/' . $book_file : null;
     $product_image = $_POST['product_image'];
-    $product_quantity = $_POST['product_quantity']; 
+    $product_quantity = $_POST['product_quantity'];
     $check_cart_query = "SELECT * FROM `cart` WHERE name = :name AND user_id = :user_id";
     $stmt = $conn->prepare($check_cart_query);
     $stmt->execute(['name' => $product_name, 'user_id' => $user_id]);
@@ -18,16 +25,19 @@ if (isset($_POST['add_to_cart'])) {
     if ($stmt->rowCount() > 0) {
         $message[] = 'Already Added To Cart';
     } else {
-        $insert_cart_query = "INSERT INTO `cart` (user_id, name, price, quantity, image) VALUES (:user_id, :name, :price, :quantity, :image)";
+        $insert_cart_query = "INSERT INTO `cart` (user_id, name, author, category, description, price, quantity, image) VALUES (:user_id, :name, :author, :category, :description, :price, :quantity, :image)";
         $stmt = $conn->prepare($insert_cart_query);
         $stmt->execute([
             'user_id' => $user_id,
             'name' => $product_name,
+            'author' => $product_author,
+            'category' => $product_category,
+            'description' => $product_description,
             'price' => $product_price,
             'quantity' => $product_quantity,
             'image' => $product_image
         ]);
-        $message[] = 'product added to cart!';
+        $message[] = 'Product Added To Cart!';
     }
 }
 ?>
@@ -67,14 +77,33 @@ if (isset($_POST['add_to_cart'])) {
                         while ($fetch_products = $stmt->fetch(PDO::FETCH_ASSOC)) {
             ?>
             <form action="" method="post" class="box">
-                <img src="<?php echo htmlspecialchars($fetch_products['image']); ?>" alt="">
-                <div class="name"><?php echo htmlspecialchars($fetch_products['name']); ?></div>
-                <div class="price">₹<?php echo htmlspecialchars($fetch_products['price']); ?>/-</div>
-                <input type="number" min="1" name="product_quantity" value="1" class="qty">
-                <input type="hidden" name="product_name" value="<?php echo htmlspecialchars($fetch_products['name']); ?>">
-                <input type="hidden" name="product_price" value="<?php echo htmlspecialchars($fetch_products['price']); ?>">
-                <input type="hidden" name="product_image" value="<?php echo htmlspecialchars($fetch_products['image']); ?>">
-                <input type="submit" value="add to cart" name="add_to_cart" class="btn">
+                <input type="hidden" name="product_name" value="<?= htmlspecialchars($fetch_products['name']) ?>">
+                <input type="hidden" name="product_author" value="<?= htmlspecialchars($fetch_products['author']) ?>">
+                <input type="hidden" name="product_category" value="<?= htmlspecialchars($fetch_products['category']) ?>">
+                <input type="hidden" name="product_description" value="<?= htmlspecialchars($fetch_products['description']) ?>">
+                <input type="hidden" name="product_price" value="<?= $fetch_products['price'] ?>">
+                <input type="hidden" name="product_type" value="<?= $fetch_products['price'] > 0 ? 'paid' : 'free' ?>">
+                <input type="hidden" name="book" value="<?= $fetch_products['book'] ?>">
+                <input type="hidden" name="product_image" value="<?= htmlspecialchars($fetch_products['image']) ?>">
+
+                <img src="../employees/partner_managers/books/<?= htmlspecialchars($fetch_products['image']) ?>" alt="">
+                <div class="name"><?= htmlspecialchars($fetch_products['name']) ?></div>
+                <div class="author"><strong>Author:</strong> <?= htmlspecialchars($fetch_products['author']) ?></div>
+                <div class="category"><strong>Category:</strong> <?= htmlspecialchars($fetch_products['category']) ?></div>
+                <div class="desc"><?= htmlspecialchars($fetch_products['description']) ?></div>
+
+                <?php if ($fetch_products['price'] > 0): ?>
+                    <div class="price">₹<?= $fetch_products['price']; ?>/-</div>
+                    <label style="display:block; font-weight:bold; margin:6px 0;">Quantity:</label>
+                    <input type="number" name="product_quantity" class="qty" min="1" max="99" value="1" required>
+                    <input type="submit" value="Add to Cart" name="add_to_cart" class="btn">
+                <?php elseif (!empty($fetch_products['book'])): ?>
+                    <div class="free">Free</div>
+                    <a href="../employees/partner_managers/books/<?= htmlspecialchars($fetch_products['book']) ?>" class="btn" download>Download PDF</a>
+                <?php else: ?>
+                    <div class="price">Free</div>
+                    <div class="empty">No book file attached</div>
+                <?php endif; ?>
             </form>
             <?php
                         }

@@ -48,7 +48,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>User Comments</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -56,7 +56,7 @@
    if (isset($_POST['edit_comment'])) {
       $edit_id = $_POST['comment_id'];
       $edit_id = filter_var($edit_id, FILTER_SANITIZE_STRING);
-      $verify_comment = $conn->prepare("SELECT * FROM `comments` WHERE id = ? LIMIT 1");
+      $verify_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment_id = ? LIMIT 1");
       $verify_comment->execute([$edit_id]);
       if ($verify_comment->rowCount() > 0) {
          $fetch_edit_comment = $verify_comment->fetch(PDO::FETCH_ASSOC);
@@ -105,7 +105,7 @@
                      <form action="" method="post" class="flex-btn">
                         <input type="hidden" name="comment_id" value="<?= $fetch_comment['comment_id']; ?>">
                         <button type="submit" name="edit_comment" class="inline-option-btn">Edit Comment</button>
-                        <button type="submit" name="delete_comment" class="inline-delete-btn" onclick="return confirm('delete this comment?');">Delete Comment</button>
+                        <button type="submit" name="delete_comment" class="inline-delete-btn" onclick="return confirm('Delete This Comment?');">Delete Comment</button>
                      </form>
                   <?php
                   }

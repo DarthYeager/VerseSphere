@@ -17,7 +17,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Playlists</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -31,7 +31,7 @@
          <?php
          if (isset($_POST['search_employee']) or isset($_POST['search_employee_btn'])) {
             $search_employee = $_POST['search_employee'];
-            $select_employees = $conn->prepare("SELECT * FROM `employee` WHERE name LIKE '%{$search_employee}%'");
+            $select_employees = $conn->prepare("SELECT * FROM `employees` WHERE profession = 'Video Creators' AND name LIKE '%{$search_employee}%'");
             $select_employees->execute();
             if ($select_employees->rowCount() > 0) {
                while ($fetch_employee = $select_employees->fetch(PDO::FETCH_ASSOC)) {
@@ -39,22 +39,19 @@
                   $count_playlists = $conn->prepare("SELECT * FROM `playlists` WHERE employee_id = ?");
                   $count_playlists->execute([$employee_id]);
                   $total_playlists = $count_playlists->rowCount();
-
                   $count_contents = $conn->prepare("SELECT * FROM `contents` WHERE employee_id = ?");
                   $count_contents->execute([$employee_id]);
                   $total_contents = $count_contents->rowCount();
-
                   $count_likes = $conn->prepare("SELECT * FROM `likes` WHERE employee_id = ?");
                   $count_likes->execute([$employee_id]);
                   $total_likes = $count_likes->rowCount();
-
                   $count_comments = $conn->prepare("SELECT * FROM `comments` WHERE employee_id = ?");
                   $count_comments->execute([$employee_id]);
                   $total_comments = $count_comments->rowCount();
          ?>
                   <div class="box">
                      <div class="employee">
-                        <img src="uploaded_files/<?= $fetch_employee['image']; ?>" alt="">
+                        <img src="../uploaded_files/employee_images/<?= $fetch_employee['image']; ?>" alt="">
                         <div>
                            <h3><?= $fetch_employee['name']; ?></h3>
                            <span><?= $fetch_employee['profession']; ?></span>

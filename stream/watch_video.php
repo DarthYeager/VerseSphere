@@ -94,7 +94,7 @@
          $message[] = 'Comment Already Added!';
       }
       else {
-         $update_comment = $conn->prepare("UPDATE `comments` SET comment = ? WHERE id = ?");
+         $update_comment = $conn->prepare("UPDATE `comments` SET comment = ? WHERE comment_id = ?");
          $update_comment->execute([$update_box, $update_id]);
          $message[] = 'Comment Edited Successfully!';
       }
@@ -109,7 +109,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Watch Video</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -152,8 +152,7 @@
             $total_likes = $select_likes->rowCount();
             $verify_likes = $conn->prepare("SELECT * FROM `likes` WHERE user_id = ? AND content_id = ?");
             $verify_likes->execute([$user_id, $content_id]);
-
-            $select_employee = $conn->prepare("SELECT * FROM `employee` WHERE employee_id = ? LIMIT 1");
+            $select_employee = $conn->prepare("SELECT * FROM `employees` WHERE employee_id = ? LIMIT 1");
             $select_employee->execute([$fetch_content['employee_id']]);
             $fetch_employee = $select_employee->fetch(PDO::FETCH_ASSOC);
       ?>
@@ -165,7 +164,7 @@
                   <p><i class="fas fa-heart"></i><span><?= $total_likes; ?> Likes</span></p>
                </div>
                <div class="employee">
-                  <img src="uploaded_files/<?= $fetch_employee['image']; ?>" alt="">
+                  <img src="../uploaded_files/employee_images/<?= $fetch_employee['image']; ?>" alt="">
                   <div>
                      <h3><?= $fetch_employee['name']; ?></h3>
                      <span><?= $fetch_employee['profession']; ?></span>
@@ -219,7 +218,7 @@
                                           echo 'order:-1;';
                                        } ?>">
                   <div class="user">
-                     <img src="uploaded_files/<?= $fetch_commentor['image']; ?>" alt="">
+                     <img src="../uploaded_files/user_images/<?= $fetch_commentor['image']; ?>" alt="">
                      <div>
                         <h3><?= $fetch_commentor['name']; ?></h3>
                         <span><?= $fetch_comment['date']; ?></span>

@@ -40,7 +40,7 @@
       $rename = unique_id().'.'.$ext;
       $image_size = $_FILES['image']['size'];
       $image_tmp_name = $_FILES['image']['tmp_name'];
-      $image_folder = 'uploaded_files/'.$rename;
+      $image_folder = '../uploaded_files/user_images/'.$rename;
 
       if(!empty($image)){
          if($image_size > 2000000){
@@ -51,7 +51,7 @@
             $update_image->execute([$rename, $user_id]);
             move_uploaded_file($image_tmp_name, $image_folder);
             if($prev_image != '' AND $prev_image != $rename){
-               unlink('uploaded_files/'.$prev_image);
+               unlink('../uploaded_files/user_images/'.$prev_image);
             }
             $message[] = 'Image Updated Successfully!';
          }
@@ -94,7 +94,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Update Profile</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <?php include 'components/user_header.php'; ?>

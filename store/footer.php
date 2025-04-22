@@ -10,8 +10,8 @@
         </div>
         <div class="box">
             <h3>Extra Links</h3>
-            <a href="login.php">Login</a>
-            <a href="register.php">Register</a>
+            <a href="../login.php">Login</a>
+            <a href="../register.php">Register</a>
             <a href="cart.php">Cart</a>
             <a href="orders.php">Orders</a>
         </div>
@@ -30,5 +30,5 @@
             <a href="#"> <i class="fab fa-linkedin"></i> LinkedIn </a>
         </div>
     </div>
-    <p class="credit"> &copy; copyright @ <?php echo date('Y'); ?> by <span>Jai Pandey</span> </p>
-</section>
+    <p class="credit"> &copy; Copyright @ <?php echo date('Y'); ?> by <span>Jai Pandey</span> | All Rights Reserved!</p>
+</section> 

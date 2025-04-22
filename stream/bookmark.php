@@ -17,7 +17,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Bookmarks</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -34,13 +34,13 @@
                if ($select_playlists->rowCount() > 0) {
                   while ($fetch_playlist = $select_playlists->fetch(PDO::FETCH_ASSOC)) {
                      $playlist_id = $fetch_playlist['playlist_id'];
-                     $select_employee = $conn->prepare("SELECT * FROM `employee` WHERE employee_id = ?");
+                     $select_employee = $conn->prepare("SELECT * FROM `employees` WHERE employee_id = ?");
                      $select_employee->execute([$fetch_course['employee_id']]);
                      $fetch_employee = $select_employee->fetch(PDO::FETCH_ASSOC);
          ?>
                      <div class="box">
                         <div class="employee">
-                           <img src="uploaded_files/<?= $fetch_employee['image']; ?>" alt="">
+                           <img src="../uploaded_files/employee_images<?= $fetch_employee['image']; ?>" alt="">
                            <div>
                               <h3><?= $fetch_employee['name']; ?></h3>
                               <span><?= $fetch_course['date']; ?></span>
@@ -53,7 +53,7 @@
          <?php
                   }
                } else {
-                  echo '<p class="empty">No Courses Found!</p>';
+                  echo '<p class="empty">No Playlist Found!</p>';
                }
             }
          } else {

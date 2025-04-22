@@ -26,7 +26,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Home</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -84,8 +84,8 @@
          </div>
          <div class="box employee">
             <h3 class="title">Become Creator</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa, laudantium.</p>
-            <a href="employee/register.php" class="inline-btn">Get Started</a>
+            <p>Share knowledge, inspire minds, and grow your audience with videos.</p>
+            <a href="../job/register.php" class="inline-btn">Get Started</a>
          </div>
       </div>
    </section>
@@ -104,7 +104,7 @@
          ?>
                <div class="box">
                   <div class="employee">
-                     <img src="uploaded_files/<?= $fetch_employee['image']; ?>" alt="">
+                     <img src="../uploaded_files/employee_images/<?= $fetch_employee['image']; ?>" alt="">
                      <div>
                         <h3><?= $fetch_employee['name']; ?></h3>
                         <span><?= $fetch_playlist['date']; ?></span>

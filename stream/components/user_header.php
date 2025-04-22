@@ -85,8 +85,8 @@ if(isset($message)){
    <nav class="navbar">
       <a href="home.php"><i class="fas fa-home"></i><span>Home</span></a>
       <a href="about.php"><i class="fas fa-question"></i><span>About Us</span></a>
-      <a href="videos.php"><i class="fas fa-graduation-cap"></i><span>Videos</span></a>
-      <a href="creators.php"><i class="fas fa-chalkboard-user"></i><span>Creators</span></a>
+      <a href="videos.php"><i class="fas fa-circle-play"></i><span>Videos</span></a>
+      <a href="creators.php"><i class="fas fa-user-tie"></i><span>Creators</span></a>
       <a href="contact.php"><i class="fas fa-headset"></i><span>Contact Us</span></a>
    </nav>
 </div>

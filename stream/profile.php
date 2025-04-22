@@ -26,7 +26,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Profile</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -48,7 +48,7 @@
                      <span>Saved Playlists</span>
                   </div>
                </div>
-               <a href="#" class="inline-btn">View Playlists</a>
+               <a href="playlist.php" class="inline-btn">View Playlists</a>
             </div>
             <div class="box">
                <div class="flex">
@@ -58,7 +58,7 @@
                      <span>Liked Videos</span>
                   </div>
                </div>
-               <a href="#" class="inline-btn">View Liked</a>
+               <a href="likes.php" class="inline-btn">View Liked</a>
             </div>
             <div class="box">
                <div class="flex">
@@ -68,7 +68,7 @@
                      <span>Video Comments</span>
                   </div>
                </div>
-               <a href="#" class="inline-btn">View Comments</a>
+               <a href="comments.php" class="inline-btn">View Comments</a>
             </div>
          </div>
       </div>

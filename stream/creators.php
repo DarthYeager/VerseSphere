@@ -17,7 +17,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Creators</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -30,11 +30,11 @@
       <div class="box-container">
          <div class="box offer">
             <h3>Become a Creator</h3>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laborum, magnam!</p>
-            <a href="employee/register.php" class="inline-btn">Get Started</a>
+            <p>Share knowledge, inspire minds, and grow your audience with videos.</p>
+            <a href="../job/register.php" class="inline-btn">Get Started</a>
          </div>
          <?php
-         $select_employees = $conn->prepare("SELECT * FROM `employees`");
+         $select_employees = $conn->prepare("SELECT * FROM `employees` WHERE profession = 'Video Creators'");
          $select_employees->execute();
          if ($select_employees->rowCount() > 0) {
             while ($fetch_employee = $select_employees->fetch(PDO::FETCH_ASSOC)) {
@@ -54,7 +54,7 @@
          ?>
                <div class="box">
                   <div class="employee">
-                     <img src="uploaded_files/<?= $fetch_employee['image']; ?>" alt="">
+                     <img src="../uploaded_files/employee_images/<?= $fetch_employee['image']; ?>" alt="">
                      <div>
                         <h3><?= $fetch_employee['name']; ?></h3>
                         <span><?= $fetch_employee['profession']; ?></span>

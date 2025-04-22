@@ -36,7 +36,7 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Contact</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
    <?php include 'components/user_header.php'; ?>
@@ -58,8 +58,8 @@
          <div class="box">
             <i class="fas fa-phone"></i>
             <h3>Phone Number</h3>
-            <a href="tel:1234567890">123-456-7890</a>
-            <a href="tel:1112223333">111-222-3333</a>
+            <a href="tel:7982381240">7982381240</a>
+            <a href="tel:8076002639">8076002639</a>
          </div>
          <div class="box">
             <i class="fas fa-envelope"></i>
