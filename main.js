@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 $(document).ready(function(){
-    let fullText = `Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis atque harum numquam accusamus dignissimos ducimus! Velit autem aliquid repellat. Consequuntur nisi, fugit est aspernatur praesentium eius numquam corporis voluptatum blanditiis.`;
+    let fullText = "Welcome to VerseSphere, a dynamic and unified platform where creativity meets commerce and community. Our mission is to build an all-in-one ecosystem that connects passionate readers, talented bloggers, insightful educators, and digital entrepreneurs.\nAt VerseSphere, users can explore and purchase books, create and share blogs, upload educational or discussion-based videos, and engage with a like-minded community through real-time chats and reviews. Whether you're here to share knowledge, sell e-books, express opinions, or simply discover valuable content, our platform is tailored to meet your needs.\nWe also offer a Job Portal that supports career opportunities within the platform. From content moderators to support staff, we welcome dedicated individuals who wish to be part of this growing community.\nOur architecture ensures a secure and seamless experience for everyone – whether you're a casual user, a hardworking employee, or an admin managing the platform.\nDriven by creativity and collaboration, VerseSphere is not just a website – it's a digital universe for thinkers, creators, and learners to thrive.";
     let previewText = fullText.split(" ").slice(0, 20).join(" ") + "...";
     let expanded = false;
     $('#aboutText').text(previewText);
