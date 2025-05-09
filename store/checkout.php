@@ -26,21 +26,38 @@
                 }
             }
             $total_products = implode(', ', $cart_products);
-            $stmt = $conn->prepare("SELECT * FROM `orders` WHERE name = ? AND number = ? AND email = ? AND method = ? AND address = ? AND total_products = ? AND total_price = ?");
-            $stmt->execute([$name, $number, $email, $method, $address, $total_products, $cart_total]);
             if ($cart_total == 0) {
                 $message[] = 'Your cart is empty';
             }
             else {
-                if ($stmt->rowCount() > 0) {
-                    $message[] = 'Order already placed!';
+                if ($method == 'paytm') {
+                    $_SESSION['payment_order'] = [
+                        'ORDER_ID' => 'ORDS' . rand(10000, 99999999),
+                        'CUST_ID' => $user_id,
+                        'TXN_AMOUNT' => $cart_total,
+                        'name' => $name,
+                        'number' => $number,
+                        'email' => $email,
+                        'address' => $address,
+                        'total_products' => $total_products,
+                        'placed_on' => $placed_on
+                    ];
+                    header('Location: ../paytm/pgRedirect.php');
+                    exit();
                 }
                 else {
-                    $stmt = $conn->prepare("INSERT INTO `orders` (user_id, name, number, email, method, address, total_products, total_price, placed_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    $stmt->execute([$user_id, $name, $number, $email, $method, $address, $total_products, $cart_total, $placed_on]);
-                    $message[] = 'Order placed successfully!';
-                    $stmt = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
-                    $stmt->execute([$user_id]);
+                    $stmt = $conn->prepare("SELECT * FROM `orders` WHERE name = ? AND number = ? AND email = ? AND method = ? AND address = ? AND total_products = ? AND total_price = ?");
+                    $stmt->execute([$name, $number, $email, $method, $address, $total_products, $cart_total]);
+                    if ($stmt->rowCount() > 0) {
+                        $message[] = 'Order Already Placed!';
+                    }
+                    else {
+                        $stmt = $conn->prepare("INSERT INTO `orders` (user_id, name, number, email, method, address, total_products, total_price, placed_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                        $stmt->execute([$user_id, $name, $number, $email, $method, $address, $total_products, $cart_total, $placed_on]);
+                        $message[] = 'Order Placed Successfully!';
+                        $stmt = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
+                        $stmt->execute([$user_id]);
+                    }
                 }
             }
         }
@@ -106,7 +123,6 @@
                     <span>Payment Method :</span>
                     <select name="method">
                         <option value="cash on delivery">Cash on Delivery</option>
-                        <option value="credit card">Credit Card</option>
                         <option value="paytm">Paytm</option>
                     </select>
                 </div>
