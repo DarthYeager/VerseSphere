@@ -30,10 +30,10 @@ else {
             $select_profile->execute([$user_id]);
             if ($select_profile->rowCount() > 0) {
                $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
-               $count_user_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ?");
+               $count_user_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ? AND post_id != 0 AND content_id = 0");
                $count_user_comments->execute([$user_id]);
                $total_user_comments = $count_user_comments->rowCount();
-               $count_user_likes = $conn->prepare("SELECT * FROM `likes` WHERE user_id = ?");
+               $count_user_likes = $conn->prepare("SELECT * FROM `likes` WHERE user_id = ? AND post_id != 0 AND content_id = 0");
                $count_user_likes->execute([$user_id]);
                $total_user_likes = $count_user_likes->rowCount();
             ?>

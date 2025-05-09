@@ -13,7 +13,7 @@
       $edit_comment_id = filter_var($edit_comment_id, FILTER_SANITIZE_STRING);
       $comment_edit_box = $_POST['comment_edit_box'];
       $comment_edit_box = filter_var($comment_edit_box, FILTER_SANITIZE_STRING);
-      $verify_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment = ? AND comment_id = ?");
+      $verify_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment = ? AND post_id != 0 AND content_id = 0");
       $verify_comment->execute([$comment_edit_box, $edit_comment_id]);
       if ($verify_comment->rowCount() > 0) {
          $message[] = 'Comment Already Added!';
@@ -53,7 +53,7 @@
       <section class="comment-edit-form">
          <p>Edit your Comment</p>
          <?php
-         $select_edit_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment_id = ?");
+         $select_edit_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment_id = ? AND post_id !=0 AND content_id = 0");
          $select_edit_comment->execute([$comment_id]);
          $fetch_edit_comment = $select_edit_comment->fetch(PDO::FETCH_ASSOC);
          ?>
@@ -72,7 +72,7 @@
       <p class="comment-title">Your Comments On The Posts</p>
       <div class="user-comments-container">
          <?php
-         $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ?");
+         $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ? AND post_id != 0 AND content_id = 0");
          $select_comments->execute([$user_id]);
          if ($select_comments->rowCount() > 0) {
             while ($fetch_comments = $select_comments->fetch(PDO::FETCH_ASSOC)) {
@@ -91,7 +91,7 @@
                   <form action="" method="POST">
                      <input type="hidden" name="comment_id" value="<?= $fetch_comments['comment_id']; ?>">
                      <button type="submit" class="inline-option-btn" name="open_edit_box">Edit Comment</button>
-                     <button type="submit" class="inline-delete-btn" name="delete_comment" onclick="return confirm('delete this comment?');">Delete Comment</button>
+                     <button type="submit" class="inline-delete-btn" name="delete_comment" onclick="return confirm('Delete This Comment?');">Delete Comment</button>
                   </form>
                </div>
          <?php
