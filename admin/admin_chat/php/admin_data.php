@@ -12,7 +12,7 @@
         $sql2 = "SELECT * FROM admin_chats WHERE 
                  (incoming_chat_id = :admin_id OR outgoing_chat_id = :admin_id) 
                  AND (outgoing_chat_id = :outgoing_chat_id OR incoming_chat_id = :outgoing_chat_id) 
-                 ORDER BY admin_id DESC LIMIT 1";     
+                 ORDER BY chat_id DESC LIMIT 1";     
         $stmt2 = $conn->prepare($sql2);
         $stmt2->execute([
             'admin_id' => $row['admin_id'], 
@@ -29,7 +29,7 @@
         $hid_me = ($outgoing_chat_id == $row['admin_id']) ? "hide" : "";
         $output .= '<a href="chat.php?admin_id='.htmlspecialchars($row['admin_id']).'">
             <div class="content">
-                <img src="../../../uploaded_files/admin_images/'.htmlspecialchars($row['image']).'" alt="">
+                <img src="../../uploaded_files/admin_images/'.htmlspecialchars($row['image']).'" alt="">
                 <div class="details">
                     <span>'.htmlspecialchars($row['name']).'</span>
                     <p>'.htmlspecialchars($you . $chat).'</p>

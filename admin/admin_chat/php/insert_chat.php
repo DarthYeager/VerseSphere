@@ -16,13 +16,13 @@
         if (isset($_FILES['send_image']) && $_FILES['send_image']['error'] === UPLOAD_ERR_OK) {
             $send_image = $_FILES['send_image']['name'];
             $send_image_tmp_name = $_FILES['send_image']['tmp_name'];
-            $image_folder = '../uploaded_img/' . $send_image;
+            $image_folder = '../admin_chat/uploaded_img/' . $send_image;
             if (file_exists($image_folder)) {
                 $image_rename = $send_image;
             }
             else {
                 $image_rename = time() . '_' . $send_image;
-                $image_folder = '../uploaded_img/' . $image_rename;
+                $image_folder = '../admin_chat/uploaded_img/' . $image_rename;
             }
             if (move_uploaded_file($send_image_tmp_name, $image_folder)) {
                 $sql_img = "INSERT INTO `admin_chats` (`outgoing_chat_id`, `incoming_chat_id`, `chat_img`) VALUES (:outgoing_chat_id, :incoming_chat_id, :image_rename)";

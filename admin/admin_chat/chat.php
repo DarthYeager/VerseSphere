@@ -17,7 +17,7 @@
         }
         $chat_admin_name = $row['name'] ?? 'Unknown Admin';
         $chat_admin_status = $row['status'] ?? 'Offline';
-        $chat_admin_image = !empty($row['image']) ? '../../uploaded_files/admin_images/' . htmlspecialchars($row['image'], ENT_QUOTES, 'UTF-8') : 'uploaded_img/default-avatar.png';
+        $chat_admin_image = !empty($row['image']) ? '../uploaded_files/admin_images/' . htmlspecialchars($row['image'], ENT_QUOTES, 'UTF-8') : 'uploaded_img/default-avatar.png';
     }
     catch (PDOException $e) {
         die("Database error: " . $e->getMessage());

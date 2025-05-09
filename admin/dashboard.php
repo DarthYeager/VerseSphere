@@ -28,7 +28,12 @@
       <div class="box-container">
          <div class="box">
             <h3>Welcome!</h3>
-            <p><?= $fetch_profile['name']; ?></p>
+            <?php
+               $select_profile = $conn->prepare("SELECT * FROM `admin` WHERE admin_id = ?");
+               $select_profile->execute([$admin_id]);
+               $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
+            ?>
+            <p><?= $fetch_profile ? htmlspecialchars($fetch_profile['name']) : 'Admin'; ?></p>
             <a href="update_profile.php" class="btn">Update Profile</a>
          </div>
          <div class="box">

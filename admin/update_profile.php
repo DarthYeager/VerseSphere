@@ -6,6 +6,9 @@
       exit();
    }
    $admin_id = $_SESSION['admin_id'];
+   $select_admin = $conn->prepare("SELECT * FROM `admin` WHERE admin_id = ?");
+   $select_admin->execute([$admin_id]);
+   $fetch_admin = $select_admin->fetch(PDO::FETCH_ASSOC);
    $message = [];
    if (isset($_POST['submit'])) {
       $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
@@ -24,9 +27,7 @@
             $message[] = 'Name updated successfully!';
          }
       }
-      $select_admin = $conn->prepare("SELECT * FROM `admin` WHERE admin_id = ?");
-      $select_admin->execute([$admin_id]);
-      $fetch_admin = $select_admin->fetch(PDO::FETCH_ASSOC);
+
       if (!empty($_FILES['image']['name'])) {
          $image = filter_var($_FILES['image']['name'], FILTER_SANITIZE_STRING);
          $image_tmp_name = $_FILES['image']['tmp_name'];
