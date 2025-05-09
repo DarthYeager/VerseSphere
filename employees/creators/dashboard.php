@@ -4,7 +4,7 @@
       $employee_id = $_COOKIE['employee_id'];
    }
    else {
-      header('location:../../job/login.php');
+      header('location:../../job/login.php'); 
       exit();
    }
    $select_profile = $conn->prepare("SELECT * FROM `employees` WHERE employee_id = ?");
@@ -56,12 +56,12 @@
          </div>
          <div class="box">
             <h3><?= $total_likes; ?></h3>
-            <p>total likes</p>
+            <p>Total Likes</p>
             <a href="contents.php" class="btn">View Contents</a>
          </div>
          <div class="box">
             <h3><?= $total_comments; ?></h3>
-            <p>total comments</p>
+            <p>Total Comments</p>
             <a href="comments.php" class="btn">View Comments</a>
          </div>
          <div class="box">

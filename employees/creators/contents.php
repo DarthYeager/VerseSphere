@@ -59,7 +59,7 @@
          $select_videos->execute([$employee_id]);
          if ($select_videos->rowCount() > 0) {
             while ($fecth_videos = $select_videos->fetch(PDO::FETCH_ASSOC)) {
-               $video_id = $fecth_videos['video_id'];
+               $video_id = $fecth_videos['content_id'];
          ?>
                <div class="box">
                   <div class="flex">

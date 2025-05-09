@@ -1,9 +1,24 @@
 <?php
     include '../../components/connect.php';
     session_start();
-    $employee_id = $_SESSION['employee_id'] ?? null;
-    if (!$employee_id) {
-        header('location:../../job/login.php');
+    if (isset($_SESSION['employee_id'])) {
+        $employee_id = $_SESSION['employee_id'];
+        try {
+            $query = "SELECT * FROM `employees` WHERE employee_id = :employee_id";
+            $stmt = $conn->prepare($query);
+            $stmt->bindParam(':employee_id', $employee_id, PDO::PARAM_INT);
+            $stmt->execute();
+            $employee = $stmt->fetch(PDO::FETCH_ASSOC);
+            $name = $employee ? $employee['name'] : '';
+            $email = $employee ? $employee['email'] : '';
+            $image = $employee ? $employee['image'] : '';
+        }
+        catch (PDOException $e) {
+            echo "Error: " . $e->getMessage();
+        }
+    }
+    else {
+        header('Location: location:../../job/login.php');
         exit();
     }
     if (isset($_GET['delete'])) {
@@ -30,13 +45,13 @@
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
 </head>
 <body>
-    <?php include 'admin_header.php'; ?>
+    <?php include 'header.php'; ?>
     <section class="messages">
         <h1 class="title">Messages</h1>
         <div class="box-container">
             <?php
             try {
-                $select_message = $conn->query("SELECT * FROM `message`");
+                $select_message = $conn->query("SELECT * FROM `contact`");
                 if ($select_message->rowCount() > 0) {
                     while ($fetch_message = $select_message->fetch(PDO::FETCH_ASSOC)) {
             ?>
@@ -62,6 +77,6 @@
             ?>
         </div>
     </section>
-    <script src="admin_script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

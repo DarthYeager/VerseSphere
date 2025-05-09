@@ -36,39 +36,55 @@
       $thumb = $_FILES['thumb']['name'];
       $thumb = filter_var($thumb, FILTER_SANITIZE_STRING);
       $thumb_ext = pathinfo($thumb, PATHINFO_EXTENSION);
-      $rename_thumb = unique_id().'.'.$thumb_ext;
       $thumb_size = $_FILES['thumb']['size'];
       $thumb_tmp_name = $_FILES['thumb']['tmp_name'];
-      $thumb_folder = '../../stream/uploaded_files/'.$rename_thumb;
+      $thumb_folder = '../../stream/uploaded_files/'.$thumb;
+      if(file_exists($thumb_folder)){
+         $rename_thumb = $thumb;
+      }
+      else {
+         $rename_thumb = $thumb;
+         move_uploaded_file($thumb_tmp_name, $thumb_folder);
+      }
       if(!empty($thumb)){
          if($thumb_size > 2000000){
             $message[] = 'Image Size Is Too Large!';
          }
-         else{
+         else {
+            if(!file_exists($thumb_folder)){
+               move_uploaded_file($thumb_tmp_name, $thumb_folder);
+            }
             $update_thumb = $conn->prepare("UPDATE `contents` SET thumb = ? WHERE content_id = ?");
             $update_thumb->execute([$rename_thumb, $video_id]);
-            move_uploaded_file($thumb_tmp_name, $thumb_folder);
             if($old_thumb != '' AND $old_thumb != $rename_thumb){
                unlink('../../stream/uploaded_files/'.$old_thumb);
             }
          }
-      }
+      }      
       $old_video = $_POST['old_video'];
       $old_video = filter_var($old_video, FILTER_SANITIZE_STRING);
       $video = $_FILES['video']['name'];
       $video = filter_var($video, FILTER_SANITIZE_STRING);
       $video_ext = pathinfo($video, PATHINFO_EXTENSION);
-      $rename_video = unique_id().'.'.$video_ext;
       $video_tmp_name = $_FILES['video']['tmp_name'];
-      $video_folder = '../../stream/uploaded_files/'.$rename_video;
+      $video_folder = '../../stream/uploaded_files/'.$video;
+      if(file_exists($video_folder)){
+         $rename_video = $video;
+      }
+      else {
+         $rename_video = $video;
+         move_uploaded_file($video_tmp_name, $video_folder);
+      }
       if(!empty($video)){
+         if(!file_exists($video_folder)){
+            move_uploaded_file($video_tmp_name, $video_folder);
+         }
          $update_video = $conn->prepare("UPDATE `contents` SET video = ? WHERE content_id = ?");
          $update_video->execute([$rename_video, $video_id]);
-         move_uploaded_file($video_tmp_name, $video_folder);
          if($old_video != '' AND $old_video != $rename_video){
             unlink('../../stream/uploaded_files/'.$old_video);
          }
-      }
+      }      
       $message[] = 'Content Updated!';
    }
    if(isset($_POST['delete_video'])){
@@ -131,7 +147,7 @@
       <select name="playlist" class="box">
          <option value="<?= $fecth_videos['playlist_id']; ?>" selected>--Select Playlist</option>
          <?php
-         $select_playlists = $conn->prepare("SELECT * FROM `playlist` WHERE employee_id = ?");
+         $select_playlists = $conn->prepare("SELECT * FROM `playlists` WHERE employee_id = ?");
          $select_playlists->execute([$employee_id]);
          if($select_playlists->rowCount() > 0){
             while($fetch_playlist = $select_playlists->fetch(PDO::FETCH_ASSOC)){
@@ -155,7 +171,7 @@
       <input type="file" name="video" accept="video/*" class="box">
       <input type="submit" value="update content" name="update" class="btn">
       <div class="flex-btn">
-         <a href="view_content.php?get_id=<?= $video_id; ?>" class="option-btn">view content</a>
+         <a href="view_content.php?get_id=<?= $video_id; ?>" class="option-btn">View Content</a>
          <input type="submit" value="delete content" name="delete_video" class="delete-btn">
       </div>
    </form>

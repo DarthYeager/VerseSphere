@@ -1,11 +1,25 @@
 <?php
     include '../../components/connect.php';
     session_start();
-    $employee_id = $_SESSION['employee_id'] ?? null;
-    if (!$employee_id) {
-        $employee_id = '';
-        //header('location:../../job/login.php');
-        //exit;
+    if (isset($_SESSION['employee_id'])) {
+        $employee_id = $_SESSION['employee_id'];
+        try {
+            $query = "SELECT * FROM `employees` WHERE employee_id = :employee_id";
+            $stmt = $conn->prepare($query);
+            $stmt->bindParam(':employee_id', $employee_id, PDO::PARAM_INT);
+            $stmt->execute();
+            $employee = $stmt->fetch(PDO::FETCH_ASSOC);
+            $name = $employee ? $employee['name'] : '';
+            $email = $employee ? $employee['email'] : '';
+            $image = $employee ? $employee['image'] : '';
+        }
+        catch (PDOException $e) {
+            echo "Error: " . $e->getMessage();
+        }
+    }
+    else {
+        header('Location: location:../../job/login.php');
+        exit();
     }
     if (isset($_POST['add_product'])) {
         $name = htmlspecialchars($_POST['name']);

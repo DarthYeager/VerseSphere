@@ -211,6 +211,18 @@ section{
     display: inline-block;
 }
 
+.header .flex .account-box span {
+    text-transform: none;
+}
+
+.header .flex .account-box img {
+    height: 10rem;
+    width: 10rem;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: .5rem;
+}
+
 .header .flex .account-box p{
     font-size: 2rem;
     color: var(--black);

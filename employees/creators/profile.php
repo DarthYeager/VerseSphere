@@ -39,7 +39,7 @@
          <div class="admin">
             <img src="../../uploaded_files/employee_images/<?= $fetch_profile['image']; ?>" alt="">
             <h3><?= $fetch_profile['name']; ?></h3>
-            <span><?= $fetch_profile['about']; ?></span>
+            <span><?= $fetch_profile['profession']; ?></span>
             <a href="update.php" class="inline-btn">Update Profile</a>
          </div>
          <div class="flex">

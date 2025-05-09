@@ -27,24 +27,32 @@
       $old_image = filter_var($old_image, FILTER_SANITIZE_STRING);
       $image = $_FILES['image']['name'];
       $image = filter_var($image, FILTER_SANITIZE_STRING);
-      $ext = pathinfo($image, PATHINFO_EXTENSION);
-      $rename = unique_id().'.'.$ext;
-      $image_size = $_FILES['image']['size'];
       $image_tmp_name = $_FILES['image']['tmp_name'];
-      $image_folder = '../../stream/uploaded_files/'.$rename;
-      if(!empty($image)){
-         if($image_size > 2000000){
+      $image_size = $_FILES['image']['size'];
+      $image_folder = '../../stream/uploaded_files/' . $image;
+      if (!empty($image)) {
+         if ($image_size > 2000000) {
             $message[] = 'Image Size Is Too Large!';
          }
-         else{
-            $update_image = $conn->prepare("UPDATE `playlists` SET thumb = ? WHERE playlist_id = ?");
-            $update_image->execute([$rename, $get_id]);
-            move_uploaded_file($image_tmp_name, $image_folder);
-            if($old_image != '' AND $old_image != $rename){
-               unlink('../../stream/uploaded_files/'.$old_image);
+         else {
+            if (!file_exists($image_folder)) {
+               move_uploaded_file($image_tmp_name, $image_folder);
+               $update_image = $conn->prepare("UPDATE `playlists` SET thumb = ? WHERE playlist_id = ?");
+               $update_image->execute([$image, $get_id]);
+               if ($old_image != '' && $old_image != $image) {
+                  @unlink('../../stream/uploaded_files/' . $old_image);
+               }
+            }
+            else {
+               $update_image = $conn->prepare("UPDATE `playlists` SET thumb = ? WHERE playlist_id = ?");
+               $update_image->execute([$image, $get_id]);
+               if ($old_image != '' && $old_image != $image) {
+                  @unlink('../../stream/uploaded_files/' . $old_image);
+               }
+               $message[] = 'Duplicate image detected, using existing one.';
             }
          }
-      } 
+      }
       $message[] = 'Playlist Updated!';  
    }
    if(isset($_POST['delete'])){

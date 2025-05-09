@@ -1,4 +1,5 @@
 <?php
+$message = [];
 if (isset($message)) {
     foreach ($message as $message) {
         echo '
@@ -14,7 +15,7 @@ if (isset($message)) {
 <header class="header">
     <section class="flex">
         <div id="menu-btn" class="fas fa-bars-staggered"></div>
-        <a href="index.html" class="logo"><i class="fas fa-briefcase"></i>VerseSphere Careers</a>
+        <a href="index.php" class="logo"><i class="fas fa-briefcase"></i>VerseSphere Careers</a>
         <nav class="navbar">
             <a href="index.php">Home</a>
             <a href="about.php">About Us</a>

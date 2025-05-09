@@ -15,8 +15,6 @@
       $prev_image = $fetch_creator['image'];
       $name = $_POST['name'];
       $name = filter_var($name, FILTER_SANITIZE_STRING);
-      $profession = $_POST['profession'];
-      $profession = filter_var($profession, FILTER_SANITIZE_STRING);
       $email = $_POST['email'];
       $email = filter_var($email, FILTER_SANITIZE_STRING);
 
@@ -24,11 +22,6 @@
          $update_name = $conn->prepare("UPDATE `employees` SET name = ? WHERE employee_id = ?");
          $update_name->execute([$name, $employee_id]);
          $message[] = 'Username Updated Successfully!';
-      }
-      if(!empty($profession)){
-         $update_profession = $conn->prepare("UPDATE `employees` SET profession = ? WHERE employee_id = ?");
-         $update_profession->execute([$profession, $employee_id]);
-         $message[] = 'Profession Updated Successfully!';
       }
       if(!empty($email)){
          $select_email = $conn->prepare("SELECT email FROM `employees` WHERE employee_id = ? AND email = ?");
@@ -42,52 +35,48 @@
             $message[] = 'Email Updated Successfully!';
          }
       }
-      $image = $_FILES['image']['name'];
-      $image = filter_var($image, FILTER_SANITIZE_STRING);
-      $ext = pathinfo($image, PATHINFO_EXTENSION);
-      $rename = unique_id().'.'.$ext;
-      $image_size = $_FILES['image']['size'];
-      $image_tmp_name = $_FILES['image']['tmp_name'];
-      $image_folder = '../../components/uploaded_files/employee_images/'.$rename;
-      if(!empty($image)){
-         if($image_size > 2000000){
-            $message[] = 'Image Size Too Large!';
+
+
+      if (!empty($_FILES['image']['name'])) {
+         $image = filter_var($_FILES['image']['name'], FILTER_SANITIZE_STRING);
+         $ext = pathinfo($image, PATHINFO_EXTENSION);
+         $image_size = $_FILES['image']['size'];
+         $image_tmp_name = $_FILES['image']['tmp_name'];
+         $image_folder = '../../components/uploaded_files/employee_images/' . $image;
+         if ($image_size > 2000000) {
+         $message[] = 'Image size too large!';
          }
-         else{
-            $update_image = $conn->prepare("UPDATE `employees` SET `image` = ? WHERE employee_id = ?");
-            $update_image->execute([$rename, $employee_id]);
-            move_uploaded_file($image_tmp_name, $image_folder);
-            if($prev_image != '' AND $prev_image != $rename){
-               unlink('../../components/uploaded_files/employee_images/'.$prev_image);
-            }
-            $message[] = 'Image Updated Successfully!';
+         else {
+         if (!file_exists($image_folder)) {
+             move_uploaded_file($image_tmp_name, $image_folder);
+             $update_image = $conn->prepare("UPDATE `employees` SET image = ? WHERE employee_id = ?");
+             $update_image->execute([$image, $employee_id]);
+             $message[] = 'Image updated successfully!';
+             }
+             else {
+                 $message[] = 'Image already exists, not uploaded again!';
+             }
          }
-      }
-      $empty_pass = 'da39a3ee5e6b4b0d3255bfef95601890afd80709';
-      $old_pass = sha1($_POST['old_pass']);
-      $old_pass = filter_var($old_pass, FILTER_SANITIZE_STRING);
-      $new_pass = sha1($_POST['new_pass']);
-      $new_pass = filter_var($new_pass, FILTER_SANITIZE_STRING);
-      $cpass = sha1($_POST['cpass']);
-      $cpass = filter_var($cpass, FILTER_SANITIZE_STRING);
-      if($old_pass != $empty_pass){
-         if($old_pass != $prev_pass){
-            $message[] = 'Old Password Not Matched!';
+     } 
+     $old_pass = sha1($_POST['old_pass']);
+     $new_pass = sha1($_POST['new_pass']);
+     $cpass = sha1($_POST['cpass']);
+
+     if (!empty($_POST['old_pass'])) {
+         if ($old_pass != $fetch_creator['password']) {
+             $message[] = 'Old Password Not Matched!';
          }
-         elseif($new_pass != $cpass){
-            $message[] = 'Confirm Password Not Matched!';
+         elseif ($new_pass != $cpass) {
+             $message[] = 'Confirm Password Not Matched!';
          }
-         else{
-            if($new_pass != $empty_pass){
-               $update_pass = $conn->prepare("UPDATE `employees` SET password = ? WHERE employee_id = ?");
-               $update_pass->execute([$cpass, $employee_id]);
-               $message[] = 'Password Updated Successfully!';
-            }
-            else{
-               $message[] = 'Please Enter A New Password!';
-            }
+         elseif (!empty($_POST['new_pass'])) {
+             $update_pass = $conn->prepare("UPDATE `employees` SET password = ? WHERE employee_id = ?");
+             $update_pass->execute([$new_pass, $employee_id]);
+             $message[] = 'Password Updated Successfully!';
+         } else {
+             $message[] = 'Please Enter A New Password!';
          }
-      }
+     }
    }
 ?>
 
@@ -109,9 +98,9 @@
       <div class="flex">
          <div class="col">
             <p>Your Name </p>
-            <input type="text" name="name" placeholder="<?= $fetch_profile['name']; ?>" maxlength="50"  class="box">
+            <input type="text" name="name" placeholder="<?= $fetch_creator['name']; ?>" maxlength="50"  class="box">
             <p>Your Email </p>
-            <input type="email" name="email" placeholder="<?= $fetch_profile['email']; ?>" maxlength="20"  class="box">
+            <input type="email" name="email" placeholder="<?= $fetch_creator['email']; ?>" maxlength="50"  class="box">
          </div>
          <div class="col">
             <p>Old Password :</p>

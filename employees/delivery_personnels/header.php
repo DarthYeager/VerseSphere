@@ -24,9 +24,11 @@ if (isset($message) && is_array($message)) {
             <div id="user-btn" class="fas fa-user"></div>
         </div>
         <div class="account-box">
-            <p>Name: <span><?php echo htmlspecialchars($_SESSION['name'] ?? 'Guest'); ?></span></p>
-            <p>Email: <span><?php echo htmlspecialchars($_SESSION['email'] ?? 'Not Available'); ?></span></p>
-            <a href="logout.php" class="delete-btn">Log Out</a>
+            <img src="../../uploaded_files/employee_images/<?php echo htmlspecialchars($image); ?>" alt="">
+            <p>Name: <span><?php echo htmlspecialchars($name); ?></span></p>
+            <p>Email: <span><?php echo htmlspecialchars($email); ?></span></p>
+            <a href="update.php" class="btn" style="margin-bottom: 8px; display: inline-block;">Update Profile</a>
+            <a href="../../job/logout.php" class="delete-btn">Log Out</a>
         </div>
     </div>
 </header>

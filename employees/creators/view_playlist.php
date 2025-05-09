@@ -71,7 +71,7 @@
 <section class="playlist-details">
    <h1 class="heading">Playlist Details</h1>
    <?php
-      $select_playlist = $conn->prepare("SELECT * FROM `playlists` WHERE playlsit_id = ? AND employee_id = ?");
+      $select_playlist = $conn->prepare("SELECT * FROM `playlists` WHERE playlist_id = ? AND employee_id = ?");
       $select_playlist->execute([$get_id, $employee_id]);
       if($select_playlist->rowCount() > 0){
          while($fetch_playlist = $select_playlist->fetch(PDO::FETCH_ASSOC)){
