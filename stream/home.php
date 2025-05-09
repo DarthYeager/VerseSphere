@@ -7,10 +7,10 @@
       header('location: ../login.php');
       exit();
    }
-   $select_likes = $conn->prepare("SELECT * FROM `likes` WHERE user_id = ?");
+   $select_likes = $conn->prepare("SELECT * FROM `likes` WHERE user_id = ? AND content_id != 0 AND post_id = 0");
    $select_likes->execute([$user_id]);
    $total_likes = $select_likes->rowCount();
-   $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ?");
+   $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ? AND content_id != 0 AND post_id = 0");
    $select_comments->execute([$user_id]);
    $total_comments = $select_comments->rowCount();
    $select_bookmark = $conn->prepare("SELECT * FROM `bookmarks` WHERE user_id = ?");
@@ -61,25 +61,13 @@
          <div class="box">
             <h3 class="title">Top Categories</h3>
             <div class="flex">
-               <a href="search_playlist.php?"><i class="fas fa-code"></i><span>Development</span></a>
-               <a href="#"><i class="fas fa-chart-simple"></i><span>Business</span></a>
-               <a href="#"><i class="fas fa-pen"></i><span>Design</span></a>
-               <a href="#"><i class="fas fa-chart-line"></i><span>Marketing</span></a>
-               <a href="#"><i class="fas fa-music"></i><span>Music</span></a>
-               <a href="#"><i class="fas fa-camera"></i><span>Photography</span></a>
-               <a href="#"><i class="fas fa-cog"></i><span>Software</span></a>
-               <a href="#"><i class="fas fa-vial"></i><span>Science</span></a>
-            </div>
-         </div>
-         <div class="box">
-            <h3 class="title">Popular Topics</h3>
-            <div class="flex">
-               <a href="#"><i class="fab fa-html5"></i><span>HTML</span></a>
-               <a href="#"><i class="fab fa-css3"></i><span>CSS</span></a>
-               <a href="#"><i class="fab fa-js"></i><span>JavaScript</span></a>
-               <a href="#"><i class="fab fa-react"></i><span>React</span></a>
-               <a href="#"><i class="fab fa-php"></i><span>PHP</span></a>
-               <a href="#"><i class="fab fa-bootstrap"></i><span>Bootstrap</span></a>
+               <a href="search_playlist.php?category=books"><i class="fas fa-book-open"></i><span>Books & Literature</span></a>
+               <a href="search_playlist.php?category=writing"><i class="fas fa-feather-alt"></i><span>Creative Writing & Storytelling</span></a>
+               <a href="search_playlist.php?category=learning"><i class="fas fa-chalkboard-teacher"></i><span>Learning & Tutorials</span></a>
+               <a href="search_playlist.php?category=career"><i class="fas fa-briefcase"></i><span>Career & Personal Growth</span></a>
+               <a href="search_playlist.php?category=talks"><i class="fas fa-comments"></i><span>Talks & Panels</span></a>
+               <a href="search_playlist.php?category=community"><i class="fas fa-users"></i><span>Community & Vlogs</span></a>
+               <a href="search_playlist.php?category=live"><i class="fas fa-broadcast-tower"></i><span>Live Sessions & Webinars</span></a>
             </div>
          </div>
          <div class="box employee">

@@ -444,7 +444,7 @@ section{
    color: var(--white)  ;
 }
 
-.courses .box-container{
+.playlists .box-container{
    display: grid;
    grid-template-columns: repeat(auto-fit, 35rem);
    gap: 1.5rem;
@@ -452,20 +452,20 @@ section{
    justify-content: center;
 }
 
-.courses .box-container .box{
+.playlists .box-container .box{
    border-radius: .5rem;
    background-color: var(--white);
    padding: 2rem;
 }
 
-.courses .box-container .box .employee{
+.playlists .box-container .box .employee{
    margin-bottom: 2rem;
    display: flex;
    align-items: center;
    gap: 2rem;
 }
 
-.courses .box-container .box .employee img{
+.playlists .box-container .box .employee img{
    width: 5rem;
    height: 5rem;
    border-radius: 50%;
@@ -473,18 +473,18 @@ section{
    margin-bottom: .5rem;
 }
 
-.courses .box-container .box .employee h3{
+.playlists .box-container .box .employee h3{
    font-size: 2rem;
    color: var(--black);
    margin-bottom: .2rem;
 }
 
-.courses .box-container .box .employee span{
+.playlists .box-container .box .employee span{
    font-size: 1.5rem;
    color: var(--light-color);
 }
 
-.courses .box-container .box .thumb{
+.playlists .box-container .box .thumb{
    width: 100%;
    border-radius: .5rem;
    height: 20rem;
@@ -492,14 +492,14 @@ section{
    margin-bottom: .3rem;
 }
 
-.courses .box-container .box .title{
+.playlists .box-container .box .title{
    font-size: 2rem;
    color: var(--black);
    margin-top: .5rem;
    padding: .5rem 0;
 }
 
-.courses .more-btn{
+.playlists .more-btn{
    margin-top: 2rem;
    text-align: center;
 }

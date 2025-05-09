@@ -34,55 +34,46 @@
             $message[] = 'Email Updated Successfully!';
          }
       }
-      $image = $_FILES['image']['name'];
-      $image = filter_var($image, FILTER_SANITIZE_STRING);
-      $ext = pathinfo($image, PATHINFO_EXTENSION);
-      $rename = unique_id().'.'.$ext;
-      $image_size = $_FILES['image']['size'];
-      $image_tmp_name = $_FILES['image']['tmp_name'];
-      $image_folder = '../uploaded_files/user_images/'.$rename;
+      if (!empty($_FILES['image']['name'])) {
+         $image = filter_var($_FILES['image']['name'], FILTER_SANITIZE_STRING);
+         $ext = pathinfo($image, PATHINFO_EXTENSION);
+         $image_size = $_FILES['image']['size'];
+         $image_tmp_name = $_FILES['image']['tmp_name'];
+         $image_folder = '../uploaded_files/user_images/' . $image;
+         if ($image_size > 2000000) {
+         $message[] = 'Image size too large!';
+         }
+         else {
+         if (!file_exists($image_folder)) {
+             move_uploaded_file($image_tmp_name, $image_folder);
+             $update_image = $conn->prepare("UPDATE `users` SET image = ? WHERE user_id = ?");
+             $update_image->execute([$image, $user_id]);
+             $message[] = 'Image updated successfully!';
+             }
+             else {
+                 $message[] = 'Image already exists, not uploaded again!';
+             }
+         }
+     } 
+     $old_pass = sha1($_POST['old_pass']);
+     $new_pass = sha1($_POST['new_pass']);
+     $cpass = sha1($_POST['cpass']);
 
-      if(!empty($image)){
-         if($image_size > 2000000){
-            $message[] = 'Image Size Too Large!';
+     if (!empty($_POST['old_pass'])) {
+         if ($old_pass != $fetch_profile['password']) {
+             $message[] = 'Old Password Not Matched!';
          }
-         else{
-            $update_image = $conn->prepare("UPDATE `users` SET `image` = ? WHERE user_id = ?");
-            $update_image->execute([$rename, $user_id]);
-            move_uploaded_file($image_tmp_name, $image_folder);
-            if($prev_image != '' AND $prev_image != $rename){
-               unlink('../uploaded_files/user_images/'.$prev_image);
-            }
-            $message[] = 'Image Updated Successfully!';
+         elseif ($new_pass != $cpass) {
+             $message[] = 'Confirm Password Not Matched!';
          }
-      }
-
-      $empty_pass = 'da39a3ee5e6b4b0d3255bfef95601890afd80709';
-      $old_pass = sha1($_POST['old_pass']);
-      $old_pass = filter_var($old_pass, FILTER_SANITIZE_STRING);
-      $new_pass = sha1($_POST['new_pass']);
-      $new_pass = filter_var($new_pass, FILTER_SANITIZE_STRING);
-      $cpass = sha1($_POST['cpass']);
-      $cpass = filter_var($cpass, FILTER_SANITIZE_STRING);
-
-      if($old_pass != $empty_pass){
-         if($old_pass != $prev_pass){
-            $message[] = 'Old Password Not Matched!';
+         elseif (!empty($_POST['new_pass'])) {
+             $update_pass = $conn->prepare("UPDATE `users` SET password = ? WHERE user_id = ?");
+             $update_pass->execute([$new_pass, $user_id]);
+             $message[] = 'Password Updated Successfully!';
+         } else {
+             $message[] = 'Please Enter A New Password!';
          }
-         elseif($new_pass != $cpass){
-            $message[] = 'Confirm Password Not Matched!';
-         }
-         else{
-            if($new_pass != $empty_pass){
-               $update_pass = $conn->prepare("UPDATE `users` SET password = ? WHERE user_id = ?");
-               $update_pass->execute([$cpass, $user_id]);
-               $message[] = 'Password Updated Successfully!';
-            }
-            else{
-               $message[] = 'Please Enter A New Password!';
-            }
-         }
-      }
+     }
    }
 ?>
 

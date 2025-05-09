@@ -10,11 +10,11 @@
 
    if (isset($_POST['delete_comment'])) {
       $delete_id = $_POST['comment_id'];
-      $delete_id = filter_var($delete_id, FILTER_SANITIZE_STRING);
-      $verify_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment_id = ?");
+      $delete_id = filter_var($delete_id, FILTER_SANITIZE_STRING); 
+      $verify_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment = ? AND user_id = ? AND content_id != 0 AND post_id = 0");
       $verify_comment->execute([$delete_id]);
       if ($verify_comment->rowCount() > 0) {
-         $delete_comment = $conn->prepare("DELETE FROM `comments` WHERE comment_id = ?");
+         $delete_comment = $conn->prepare("DELETE FROM `comments` WHERE comment = ? AND user_id = ? AND content_id != 0 AND post_id = 0");
          $delete_comment->execute([$delete_id]);
          $message[] = 'Comment Deleted Successfully!';
       }
@@ -27,13 +27,13 @@
       $update_id = filter_var($update_id, FILTER_SANITIZE_STRING);
       $update_box = $_POST['update_box'];
       $update_box = filter_var($update_box, FILTER_SANITIZE_STRING);
-      $verify_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment_id = ? AND comment = ? ORDER BY date DESC");
+      $verify_comment = $conn->prepare("SELECT * FROM `comments` WHERE comment_id = ? AND comment = ? AND content_id != 0 AND post_id = 0 ORDER BY date DESC");
       $verify_comment->execute([$update_id, $update_box]);
       if ($verify_comment->rowCount() > 0) {
          $message[] = 'Comment Already Added!';
       }
       else {
-         $update_comment = $conn->prepare("UPDATE `comments` SET comment = ? WHERE comment_id = ?");
+         $update_comment = $conn->prepare("UPDATE `comments` SET comment = ? WHERE comment_id = ? AND content_id != 0 AND post_id = 0");
          $update_comment->execute([$update_box, $update_id]);
          $message[] = 'Comment Edited Successfully!';
       }
@@ -84,7 +84,7 @@
       <h1 class="heading">Your Comments</h1>
       <div class="show-comments">
          <?php
-         $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ?");
+         $select_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ? AND content_id != 0 AND post_id = 0");
          $select_comments->execute([$user_id]);
          if ($select_comments->rowCount() > 0) {
             while ($fetch_comment = $select_comments->fetch(PDO::FETCH_ASSOC)) {

@@ -49,7 +49,13 @@
          $select_content = $conn->prepare("SELECT * FROM `contents` WHERE content_id = ? LIMIT 1");
          $select_content->execute([$content_id]);
          $fetch_content = $select_content->fetch(PDO::FETCH_ASSOC);
-         $employee_id = $fetch_content['employee_id'];
+         if ($fetch_content) {
+            $employee_id = $fetch_content['employee_id'];
+         }
+         else {
+            $message[] = 'Invalid content selected!';
+            return;
+         }
          if ($select_content->rowCount() > 0) {
             $select_comment = $conn->prepare("SELECT * FROM `comments` WHERE content_id = ? AND user_id = ? AND employee_id = ? AND comment = ?");
             $select_comment->execute([$content_id, $user_id, $employee_id, $comment_box]);
@@ -199,7 +205,7 @@
    <section class="comments">
       <h1 class="heading">Add A Comment</h1>
       <form action="" method="post" class="add-comment">
-         <input type="hidden" name="content_id" value="<?= $get_content_id; ?>">
+         <input type="hidden" name="content_id" value="<?= $get_id; ?>">
          <textarea name="comment_box" required placeholder="Write Your Comment..." maxlength="1000" cols="30" rows="10"></textarea>
          <input type="submit" value="Add Comment" name="add_comment" class="inline-btn">
       </form>
