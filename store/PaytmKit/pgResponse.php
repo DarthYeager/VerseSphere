@@ -1,46 +1,56 @@
 <?php
-header("Pragma: no-cache");
-header("Cache-Control: no-cache");
-header("Expires: 0");
-
-// following files need to be included
-require_once("./lib/config_paytm.php");
-require_once("./lib/encdec_paytm.php");
-
-$paytmChecksum = "";
-$paramList = array();
-$isValidChecksum = "FALSE";
-
-$paramList = $_POST;
-$paytmChecksum = isset($_POST["CHECKSUMHASH"]) ? $_POST["CHECKSUMHASH"] : ""; //Sent by Paytm pg
-
-//Verify all parameters received from Paytm pg to your application. Like MID received from paytm pg is same as your application�s MID, TXN_AMOUNT and ORDER_ID are same as what was sent by you to Paytm PG for initiating transaction etc.
-$isValidChecksum = verifychecksum_e($paramList, PAYTM_MERCHANT_KEY, $paytmChecksum); //will return TRUE or FALSE string.
-
-
-if($isValidChecksum == "TRUE") {
-	echo "<b>Checksum matched and following are the transaction details:</b>" . "<br/>";
-	if ($_POST["STATUS"] == "TXN_SUCCESS") {
-		echo "<b>Transaction status is success</b>" . "<br/>";
-		//Process your transaction here as success transaction.
-		//Verify amount & order id received from Payment gateway with your application's order id and amount.
-	}
-	else {
-		echo "<b>Transaction status is failure</b>" . "<br/>";
-	}
-
-	if (isset($_POST) && count($_POST)>0 )
-	{ 
-		foreach($_POST as $paramName => $paramValue) {
-				echo "<br/>" . $paramName . " = " . $paramValue;
+	header("Pragma: no-cache");
+	header("Cache-Control: no-cache");
+	header("Expires: 0");
+	require_once("./lib/config_paytm.php");
+	require_once("./lib/encdec_paytm.php");
+	$paytmChecksum = "";
+	$paramList = array();
+	$isValidChecksum = "FALSE";
+	$paramList = $_POST;
+	$paytmChecksum = isset($_POST["CHECKSUMHASH"]) ? $_POST["CHECKSUMHASH"] : "";
+	$isValidChecksum = verifychecksum_e($paramList, PAYTM_MERCHANT_KEY, $paytmChecksum); // Will return "TRUE" or "FALSE"
+	if ($isValidChecksum == "TRUE") {
+		echo "<b>Checksum matched. Transaction details are below:</b><br/><br/>";
+		$orderId = $_POST["ORDERID"];
+		$txnId = $_POST["TXNID"];
+		$txnAmount = $_POST["TXNAMOUNT"];
+		$txnStatus = $_POST["STATUS"];
+		if ($txnStatus == "TXN_SUCCESS") {
+			echo "<b>Transaction Status: Success ✅</b><br/>";
+			$conn = mysqli_connect("localhost", "root", " ", "versesphere_db");
+			if ($conn) {
+				$orderIdSafe = mysqli_real_escape_string($conn, $orderId);
+				$txnIdSafe = mysqli_real_escape_string($conn, $txnId);
+				$txnAmountSafe = mysqli_real_escape_string($conn, $txnAmount);
+				$result = mysqli_query($conn, "SELECT * FROM orders WHERE payment_order_id='$orderIdSafe'");
+				if (mysqli_num_rows($result) > 0) {
+					$row = mysqli_fetch_assoc($result);
+					if ($row['amount'] == $txnAmountSafe) {
+						mysqli_query($conn, "UPDATE orders SET payment_status='Paid', txn_id='$txnIdSafe' WHERE payment_order_id='$orderIdSafe'");
+						echo "<br/>Order marked as paid in your database.";
+					} else {
+						echo "<br/>Amount mismatch. Please verify manually!";
+					}
+				} else {
+					echo "<br/>Order ID not found in your database!";
+				}
+				mysqli_close($conn);
+			} else {
+				echo "<br/>Database connection failed!";
+			}
+		}
+		else {
+			echo "<b>Transaction Status: Failure ❌</b><br/>";
+		}
+		if (!empty($_POST)) {
+			echo "<br/><b>All Received Parameters:</b><br/>";
+			foreach ($_POST as $paramName => $paramValue) {
+				echo "<br/>" . htmlspecialchars($paramName) . " = " . htmlspecialchars($paramValue);
+			}
 		}
 	}
-	
-
-}
-else {
-	echo "<b>Checksum mismatched.</b>";
-	//Process transaction as suspicious.
-}
-
+	else {
+		echo "<b>Checksum mismatched ❌. Transaction is suspicious!</b>";
+	}
 ?>

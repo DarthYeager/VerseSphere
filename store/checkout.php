@@ -42,7 +42,7 @@
                         'total_products' => $total_products,
                         'placed_on' => $placed_on
                     ];
-                    header('Location: ../paytm/pgRedirect.php');
+                    header('Location: ../store/PaytmKit/pgRedirect.php');
                     exit();
                 }
                 else {

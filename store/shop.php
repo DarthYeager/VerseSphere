@@ -67,9 +67,9 @@ if (isset($_POST['add_to_cart'])) {
                 <div class="flex-box">
                     <a href="category.php?category=fiction" class="links">Fiction</a>
                     <a href="category.php?category=non-fiction" class="links">Non-Fiction</a>
-                    <a href="category.php?category=biographies and memoirs" class="links">Biographies & Memoirs</a>
-                    <a href="category.php?category=self-help and personal development" class="links">Self-Help & Personal Development</a>
-                    <a href="category.php?category=educational and academic" class="links">Educational & Academic</a>
+                    <a href="category.php?category=biographies & memoirs" class="links">Biographies & Memoirs</a>
+                    <a href="category.php?category=self-help & personal development" class="links">Self-Help & Personal Development</a>
+                    <a href="category.php?category=educational & academic" class="links">Educational & Academic</a>
                     <a href="all_category.php" class="btn">View All</a>
                 </div>
             </div>
@@ -82,14 +82,14 @@ if (isset($_POST['add_to_cart'])) {
                     if ($select_authors->rowCount() > 0) {
                         while ($fetch_authors = $select_authors->fetch(PDO::FETCH_ASSOC)) {
                     ?>
-                            <a href="author_posts.php?author=<?= urlencode($fetch_authors['author']); ?>" class="links"><?= htmlspecialchars($fetch_authors['author']); ?></a>
+                            <a href="authors.php?author=<?= urlencode($fetch_authors['author']); ?>" class="links"><?= htmlspecialchars($fetch_authors['author']); ?></a>
                     <?php
                         }
                     } else {
                         echo '<p class="empty">No Authors Found!</p>';
                     }
                     ?>
-                    <a href="authors.php" class="btn">View All</a>
+                    <a href="all_authors.php" class="btn">View All</a>
                 </div>
             </div>
         </div>

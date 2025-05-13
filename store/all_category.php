@@ -25,7 +25,7 @@
    <div class="box-container">
       <div class="box"><span>01</span><a href="category.php?category=fiction">Fiction</a></div>
       <div class="box"><span>02</span><a href="category.php?category=non fiction">Non-Fiction</a></div>
-      <div class="box"><span>03</span><a href="category.php?category=biographies & memoirs">Biographies & Memoirs</a></div>
+      <div class="box"><span>03</span><a href="category.php?category=biographies and memoirs">Biographies & Memoirs</a></div>
       <div class="box"><span>04</span><a href="category.php?category=self help and personal development">Self-Help & Personal Development</a></div>
       <div class="box"><span>05</span><a href="category.php?category=educational and academic">Educational & Academic</a></div>
       <div class="box"><span>06</span><a href="category.php?category=science and technology">Science & Technology</a></div>
